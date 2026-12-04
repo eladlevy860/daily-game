@@ -12,4 +12,6 @@ export interface GameMeta {
   maxPlayers: number;
   /** rough minutes per play */
   minutes: number;
+  /** short how-to-play bullets (shown in lobbies) */
+  rules?: string[];
 }

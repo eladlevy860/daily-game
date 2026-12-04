@@ -1,5 +1,6 @@
 // Types shared by the client and the Worker API.
 import type { GameMeta, GameMode } from './games/types';
+import type { RoomListing } from './room';
 
 export interface Profile {
   id: string;
@@ -81,6 +82,8 @@ export interface HubSummary {
   champion: Champion | null;
   /** current daily-play streak (days in a row with at least one daily game), per profile */
   streaks: Record<string, number>;
+  /** live rooms with people in them, so friends can jump in */
+  rooms: RoomListing[];
 }
 
 export interface GameStats {

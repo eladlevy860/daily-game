@@ -24,6 +24,7 @@ import {
   type ProfileStats,
   type ResultRow,
 } from '../shared/protocol';
+import type { RoomListing } from '../shared/room';
 
 export const GUEST_ID = 'guest';
 
@@ -53,6 +54,10 @@ CREATE TABLE IF NOT EXISTS results (
 CREATE INDEX IF NOT EXISTS results_day ON results(day);
 CREATE INDEX IF NOT EXISTS results_profile ON results(profile_id, game_id);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS live_rooms (
+  code TEXT PRIMARY KEY, game_id TEXT NOT NULL, phase TEXT NOT NULL, host_id TEXT NOT NULL,
+  players TEXT NOT NULL, updated_at INTEGER NOT NULL
+);
 `;
 
 type Row = Record<string, SqlStorageValue>;
@@ -441,6 +446,36 @@ export class GroupDO extends DurableObject<Env> {
     this.broadcast({ type: 'refresh', reason: 'live-result', gameId: input.gameId });
   }
 
+  /** RoomDO keeps the hub's list of open rooms up to date (null = closed / empty). */
+  async roomUpdate(code: string, listing: RoomListing | null): Promise<void> {
+    if (listing)
+      this.sql.exec(
+        'INSERT OR REPLACE INTO live_rooms (code, game_id, phase, host_id, players, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+        code,
+        listing.gameId,
+        listing.phase,
+        listing.hostId,
+        JSON.stringify(listing.players),
+        listing.updatedAt,
+      );
+    else this.sql.exec('DELETE FROM live_rooms WHERE code = ?', code);
+    this.broadcast({ type: 'refresh', reason: 'rooms' });
+  }
+
+  private openRooms(): RoomListing[] {
+    this.sql.exec('DELETE FROM live_rooms WHERE updated_at < ?', this.now() - 3 * 60 * 60 * 1000);
+    return this.all<{ code: string; game_id: string; phase: string; host_id: string; players: string; updated_at: number }>(
+      'SELECT * FROM live_rooms ORDER BY updated_at DESC',
+    ).map((r) => ({
+      code: r.code,
+      gameId: r.game_id,
+      phase: r.phase as RoomListing['phase'],
+      hostId: r.host_id,
+      players: JSON.parse(r.players),
+      updatedAt: r.updated_at,
+    }));
+  }
+
   // ---------------------------------------------------------------- leaderboards & stats
 
   private board(from: string, to: string): LeaderboardRow[] {
@@ -517,6 +552,7 @@ export class GroupDO extends DurableObject<Env> {
       },
       champion: this.championFor(day),
       streaks,
+      rooms: this.openRooms(),
     };
   }
 

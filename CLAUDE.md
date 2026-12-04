@@ -40,7 +40,12 @@ Path aliases: `@shared/*` → `shared/*`, `@/*` → `src/*` (client). Worker cod
   game state per play; daily = unique per day/game/profile), `matches`, `results` (place, points, field
   size, display, summary JSON), `meta`. Called from the Worker via **RPC** methods. Also hosts the
   hibernatable **hub socket** (`/api/hub/ws`): presence + `refresh` pushes.
-- **RoomDO** (one per 4-letter room code): live lobby + game engine host (Phase 2).
+- **RoomDO** (one per 4-letter room code, `worker/room-do.ts`): lobby (ready, host options, kick,
+  host migration), hosts any `LiveGame` engine, persists state after every change, ONE alarm for all
+  timers (engine `nextWake`, reconnect grace: lobby 30 s / game 60 s, idle expiry 2 h). Reconnect = same
+  profile re-opens `/api/room/:code/ws` and gets the full state. Late joiners spectate until the next
+  game. On game end it scores placements and calls `GroupDO.recordLiveMatch`; it keeps the hub's open-room
+  list fresh via `GroupDO.roomUpdate`. Protocol types: `shared/room.ts`.
 - Errors thrown in DOs use `ApiError(status, msg)` → message `"409::text"`, decoded by the Worker router.
 - **Auth**: shared passcode → HMAC-signed token (localStorage, `Authorization: Bearer`; `?token=` for
   WebSockets). No cookies. Profile = `X-Profile-Id` header. Keep identity behind `src/lib/store.ts`
@@ -77,10 +82,14 @@ Champion of the week = top weekly points of the previous Sun–Sat week (tiebrea
    and `logic.ts` (pure types/feedback/scoring, no answers). Add the meta to `shared/games/index.ts`.
 2. `worker/games/<id>/server.ts` implementing `PuzzleGame` (`worker/games/types.ts`):
    `generateDaily({secret, day})`, `generateSolo(rng)`, `initState`, `move`, `isDone`, `view`, `result`
-   (`sortKey` lower-is-better; elapsed time is appended automatically). Live games also implement the
-   live engine (Phase 2). Register in `worker/games/registry.server.ts`.
+   (`sortKey` lower-is-better; elapsed time is appended automatically) and `progress` (spoiler-free).
+   Live games implement `LiveGame` instead/as well: a pure reducer `init / action / tick / nextWake /
+   removePlayer / view(state, viewer, now) / outcome`. Never put secrets (e.g. the puffer fuse) in `view`.
+   Register in `worker/games/registry.server.ts` (`puzzleGames` / `liveGames`).
 3. `src/games/<id>/client/index.ts` exporting a `ClientGame` (`meta`, lazy `Play`, `Summary` for
-   side-by-side reveals). Register in `src/games/registry.client.ts`.
+   side-by-side reveals, `Progress`, lazy `Live` + `LobbyOptions` for live games). Register in
+   `src/games/registry.client.ts`. Lobby/results screens are generic (`src/app/RoomPage.tsx`).
+   Typed answers: use `shared/fuzzy.ts` (`buildIndex`/`findAnswer`/`sameAnswer`; data uses `"a|alias"`).
 4. Content in `worker/games/<id>/data/*.json` so more can be added without code changes.
 5. Tests: determinism + scoring + "no answer leak" for the new game.
 

@@ -9,6 +9,7 @@ import { Layout } from './Layout';
 import { HubPage } from './HubPage';
 import { PlayPage } from './PlayPage';
 import { ProfilePage } from './ProfilePage';
+import { RoomPage } from './RoomPage';
 
 export function App() {
   const token = useSession((s) => s.token);
@@ -35,6 +36,7 @@ export function App() {
             <Switch>
               <Route path="/" component={HubPage} />
               <Route path="/play/:game/:mode">{(p) => <PlayPage gameId={p.game} mode={p.mode} />}</Route>
+              <Route path="/room/:code">{(p) => <RoomPage key={p.code} code={p.code} />}</Route>
               <Route path="/profile/:id">{(p) => <ProfilePage id={p.id} />}</Route>
               <Route>
                 <div className="py-20 text-center text-slate-400">Nothing here. </div>
