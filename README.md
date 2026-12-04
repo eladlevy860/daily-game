@@ -18,6 +18,12 @@ free `https://daily-game.<your-subdomain>.workers.dev` URL.
 
 ---
 
+## Live site
+
+**https://daily-game.elad860.workers.dev**: deployed on the free Workers plan, passcode and daily
+secret already set as Worker secrets. To redeploy after changes: `npm run deploy` (needs
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment, or `npx wrangler login`).
+
 ## Deploy (one-time setup, all free, ~10 minutes)
 
 Deploys happen automatically from GitHub Actions whenever `main` changes.
