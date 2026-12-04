@@ -121,9 +121,13 @@ knows the passcode. **Never write the passcode, the daily secret or any API toke
 - The session must run in the personal cloud environment **"daily-game"**. It allows `api.cloudflare.com`,
   `daily-game.elad860.workers.dev` and the champion data hosts (`ddragon.leagueoflegends.com`,
   `wiki.leagueoflegends.com`, `universe-meeps.leagueoflegends.com`); the Default environment blocks them.
-- The Cloudflare API token is NOT stored anywhere durable. In a new session, ask the user for it with the
-  secure credential form (`request_credential` for host `api.cloudflare.com`). Don't ask them to paste it
-  in chat. Account ID: `6443d7ee67e6dae95386953e7e3e40fc` (not secret).
+- The Cloudflare API token must reach wrangler as the `CLOUDFLARE_API_TOKEN` **environment variable**.
+  Do **NOT** save it as a *Network secret* for `api.cloudflare.com` (`request_credential`): the proxy then
+  overwrites EVERY `Authorization` header to that host, including the short-lived upload JWT wrangler uses
+  for `/workers/assets/upload`, so the deploy fails with `401 Unauthorized` on asset upload. If such a
+  network secret exists, the user has to remove it in the environment settings. Best: the user adds
+  `CLOUDFLARE_API_TOKEN` as an environment variable of the "daily-game" environment (Settings → Edit).
+  Account ID: `6443d7ee67e6dae95386953e7e3e40fc` (not secret).
 - Deploy: `npx vite build && npx wrangler deploy` with `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
   `WRANGLER_SEND_METRICS=false` in the env. Then smoke-test the live URL **without creating profiles or
   rooms** (real friends use it): `POST /api/login` with a wrong passcode → 401, page loads → 200.
