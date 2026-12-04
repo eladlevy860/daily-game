@@ -42,6 +42,12 @@ export interface WordleSummary {
   solved: boolean;
 }
 
+/** Live progress friends can see mid-game: colours only, never letters. */
+export interface WordleProgress {
+  feedback: LetterState[][];
+  solved: boolean;
+}
+
 const EMOJI: Record<LetterState, string> = { correct: '🟩', present: '🟨', absent: '⬛' };
 
 export function emojiGrid(feedback: LetterState[][]): string {

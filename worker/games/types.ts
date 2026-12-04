@@ -28,4 +28,9 @@ export interface PuzzleGame<P = any, S = any, M = any, V = any> {
   /** Client view. MUST NOT leak the answer unless isDone(state). */
   view(puzzle: P, state: S): V;
   result(puzzle: P, state: S): PuzzleResult;
+  /**
+   * Spoiler-free live progress shown to friends WHILE they play (e.g. Wordle colours without
+   * letters). Must never reveal the answer or anything that helps solve it.
+   */
+  progress(state: S): unknown;
 }

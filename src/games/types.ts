@@ -12,4 +12,6 @@ export interface ClientGame {
   Play?: LazyExoticComponent<ComponentType<PlayProps>>;
   /** compact rendering of someone's finished result (grid, answers...) for side-by-side reveals */
   Summary?: ComponentType<{ summary: any }>;
+  /** spoiler-free live progress of a friend mid-game (e.g. Wordle colours, no letters) */
+  Progress?: ComponentType<{ progress: any }>;
 }

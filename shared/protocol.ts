@@ -33,9 +33,17 @@ export interface ResultRow {
   finishedAt: number;
 }
 
+/** Spoiler-free live progress of one player on today's daily (e.g. Wordle colours, no letters). */
+export interface ProgressRow {
+  profileId: string;
+  progress: unknown;
+  done: boolean;
+  startedAt: number;
+}
+
 export type DailyResults =
-  | { locked: true; finishedCount: number; playing: string[] }
-  | { locked: false; rows: ResultRow[]; playing: string[] };
+  | { locked: true; finishedCount: number; playing: string[]; progress: ProgressRow[] }
+  | { locked: false; rows: ResultRow[]; playing: string[]; progress: ProgressRow[] };
 
 export interface LeaderboardRow {
   profileId: string;
@@ -98,7 +106,8 @@ export interface ProfileStats {
 /** Server -> client messages on the hub socket. */
 export type HubServerMsg =
   | { type: 'presence'; online: { profileId: string; activity: string | null }[] }
-  | { type: 'refresh'; reason: string; profileId?: string; gameId?: string };
+  | { type: 'refresh'; reason: string; profileId?: string; gameId?: string }
+  | { type: 'progress'; gameId: string; day: string; row: ProgressRow };
 
 /** Client -> server messages on the hub socket. */
 export type HubClientMsg = { type: 'activity'; activity: string | null };

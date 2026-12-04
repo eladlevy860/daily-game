@@ -54,6 +54,12 @@ Path aliases: `@shared/*` → `shared/*`, `@/*` → `src/*` (client). Worker cod
   not contain it (there's a test for this).
 - Others' results (`/api/play/:game/results`) are locked until the requester has finished today's daily.
 
+### Live friend progress (user requirement: every game where possible)
+Every game shows friends' progress **live, spoiler-free** while they play: `PuzzleGame.progress(state)`
+returns e.g. Wordle colours without letters; GroupDO pushes it on each move (`{type:'progress'}` on the
+hub socket) and `/results` includes it even while locked. Client renders it with `ClientGame.Progress`.
+Live rooms show the equivalent in their own view. Ranks/times/answers still unlock only when you finish.
+
 ### Daily
 - Day = `dayKey()` in **Asia/Jerusalem**; weeks run **Sunday–Saturday**.
 - Daily picks walk a secret-seeded permutation so nothing repeats until the list is used up.
