@@ -7,7 +7,8 @@ import { rareMeta } from './rare/meta';
 import { champMeta } from './champ/meta';
 import { meldMeta } from './meld/meta';
 import { guessMeta } from './guess/meta';
+import { oddMeta } from './odd/meta';
 
-export const ALL_GAMES: GameMeta[] = [wordleMeta, rareMeta, champMeta, meldMeta, guessMeta, pufferMeta];
+export const ALL_GAMES: GameMeta[] = [wordleMeta, rareMeta, champMeta, meldMeta, guessMeta, pufferMeta, oddMeta];
 
 export const gameMeta = (id: string): GameMeta | undefined => ALL_GAMES.find((g) => g.id === id);

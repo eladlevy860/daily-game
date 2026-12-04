@@ -1,0 +1,40 @@
+# Odd One Out word grids. One category per line:   emoji | Category | 16 comma-separated words
+# Build: node scripts/build-odd-words.ts  → worker/games/odd/data/words.json
+🦁 | Animals | lion, tiger, elephant, giraffe, zebra, kangaroo, penguin, dolphin, shark, eagle, owl, snake, frog, monkey, bear, wolf
+🍓 | Fruit | apple, banana, orange, grape, strawberry, mango, pineapple, watermelon, cherry, lemon, peach, pear, kiwi, coconut, plum, blueberry
+🍔 | Food | pizza, burger, sushi, pasta, tacos, curry, salad, soup, steak, sandwich, hummus, falafel, pancakes, omelette, noodles, dumplings
+🍰 | Desserts | cake, cookie, brownie, donut, ice cream, cheesecake, pudding, pie, muffin, cupcake, chocolate, waffle, tiramisu, macaron, sorbet, churros
+🥤 | Drinks | coffee, tea, water, milk, juice, soda, beer, wine, lemonade, smoothie, hot chocolate, milkshake, cocktail, champagne, whiskey, energy drink
+⚽ | Sports | football, basketball, tennis, golf, swimming, boxing, cycling, skiing, surfing, baseball, volleyball, running, climbing, hockey, karate, bowling
+👩‍⚕️ | Jobs | doctor, teacher, chef, pilot, firefighter, police officer, farmer, lawyer, dentist, nurse, plumber, astronaut, programmer, artist, soldier, waiter
+🏙️ | Places in town | school, hospital, library, supermarket, bank, cinema, museum, park, restaurant, gym, airport, train station, church, hotel, zoo, beach
+🌍 | Countries | France, Japan, Brazil, Egypt, India, Mexico, Canada, Italy, Australia, China, Russia, Spain, Greece, Israel, Germany, Argentina
+🗺️ | Cities | Paris, London, Tokyo, New York, Rome, Dubai, Berlin, Sydney, Cairo, Moscow, Jerusalem, Barcelona, Amsterdam, Istanbul, Bangkok, Rio de Janeiro
+🌦️ | Weather | rain, snow, sunshine, thunder, lightning, fog, wind, hail, tornado, hurricane, rainbow, cloud, frost, heatwave, drizzle, storm
+🏖️ | At the beach | sand, waves, sunscreen, towel, umbrella, seashell, sandcastle, surfboard, lifeguard, seagull, swimsuit, crab, ice cream, flip-flops, sunset, pier
+🍳 | In the kitchen | fridge, oven, microwave, toaster, kettle, blender, spoon, fork, knife, frying pan, pot, plate, cup, sink, dishwasher, spatula
+🛁 | In the bathroom | toothbrush, toothpaste, soap, shampoo, towel, mirror, toilet, shower, bathtub, sink, razor, comb, hairdryer, sponge, bathrobe, scale
+👕 | Clothes | shirt, jeans, dress, jacket, socks, shoes, hat, scarf, gloves, sweater, shorts, skirt, coat, pajamas, boots, tie
+🦵 | Body parts | head, hand, foot, knee, elbow, nose, ear, eye, mouth, shoulder, finger, toe, neck, back, stomach, heart
+🎸 | Instruments | guitar, piano, drums, violin, trumpet, flute, saxophone, harp, cello, ukulele, accordion, harmonica, clarinet, trombone, banjo, xylophone
+🚗 | Transport | car, bus, train, bicycle, airplane, boat, motorcycle, helicopter, taxi, subway, scooter, truck, ship, tram, rocket, skateboard
+🎒 | School | pencil, eraser, notebook, backpack, teacher, homework, exam, blackboard, ruler, calculator, recess, lunchbox, principal, classroom, textbook, uniform
+🚀 | Space | sun, moon, Mars, Earth, star, comet, astronaut, rocket, galaxy, black hole, Saturn, telescope, alien, meteor, satellite, Jupiter
+🐉 | Fantasy | dragon, wizard, unicorn, elf, troll, castle, knight, princess, fairy, giant, witch, potion, sword, goblin, mermaid, vampire
+🦸 | Superpowers | flying, invisibility, super strength, telepathy, time travel, teleportation, x-ray vision, shapeshifting, healing, super speed, mind control, laser eyes, immortality, fire breath, freezing, breathing underwater
+🎃 | Halloween | pumpkin, ghost, witch, skeleton, vampire, zombie, candy, costume, bat, spider, mummy, werewolf, graveyard, haunted house, broomstick, cauldron
+🎉 | Celebrations | birthday, wedding, Christmas, New Year, Halloween, Passover, Hanukkah, Easter, Valentine's Day, Thanksgiving, graduation, Ramadan, Purim, Independence Day, Mother's Day, carnival
+🎨 | Hobbies | painting, reading, gardening, cooking, fishing, knitting, photography, gaming, dancing, singing, hiking, camping, chess, yoga, baking, traveling
+🎮 | Video games | Mario, Minecraft, Tetris, Pokémon, Zelda, Fortnite, Pac-Man, Sonic, The Sims, GTA, Call of Duty, League of Legends, FIFA, Among Us, Angry Birds, Street Fighter
+🎬 | Movies | Titanic, Star Wars, Frozen, Jaws, Avatar, Shrek, The Lion King, Harry Potter, Jurassic Park, Toy Story, The Matrix, Finding Nemo, Rocky, Inception, The Godfather, Home Alone
+🎲 | Board games | chess, Monopoly, Scrabble, checkers, backgammon, Catan, Cluedo, Risk, Uno, Jenga, Twister, Battleship, Connect Four, Pictionary, Trivial Pursuit, Taboo
+🖇️ | In the office | stapler, printer, laptop, desk, chair, coffee mug, calendar, whiteboard, paper clip, keyboard, mouse, phone, folder, lamp, scissors, sticky notes
+🔨 | Tools | hammer, screwdriver, saw, drill, wrench, pliers, tape measure, ladder, shovel, axe, chisel, paintbrush, nail, screw, sandpaper, glue gun
+🏕️ | Camping | tent, campfire, sleeping bag, flashlight, marshmallows, backpack, map, compass, hiking boots, lantern, mosquito, canoe, forest, stars, cooler, fishing rod
+🚜 | Farm | cow, pig, sheep, chicken, horse, goat, tractor, barn, hay, farmer, duck, scarecrow, corn, eggs, milk, fence
+🌊 | Ocean | whale, shark, octopus, jellyfish, coral, seaweed, starfish, crab, turtle, dolphin, submarine, shipwreck, island, waves, treasure, lighthouse
+😄 | Feelings | happy, sad, angry, scared, surprised, bored, jealous, proud, nervous, excited, tired, confused, lonely, embarrassed, calm, grateful
+🌈 | Colors | red, blue, green, yellow, purple, orange, pink, black, white, brown, gray, gold, silver, turquoise, beige, maroon
+🥞 | Breakfast | eggs, toast, cereal, pancakes, bacon, yogurt, coffee, orange juice, oatmeal, croissant, waffles, avocado toast, bagel, fruit salad, shakshuka, granola
+🏰 | Fairy tales | Cinderella, Snow White, Rapunzel, Pinocchio, Peter Pan, Aladdin, Hansel and Gretel, Little Red Riding Hood, Goldilocks, Jack and the Beanstalk, Sleeping Beauty, The Little Mermaid, Beauty and the Beast, Puss in Boots, Rumpelstiltskin, The Three Little Pigs
+🧳 | Packing for a trip | passport, suitcase, toothbrush, charger, sunglasses, camera, tickets, swimsuit, headphones, snacks, pillow, map, wallet, sunscreen, book, umbrella
