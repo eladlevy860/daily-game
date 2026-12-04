@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/lilita-one';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Lilita One', 'Inter Variable', ui-sans-serif, sans-serif;
+  --color-ink-950: #07070f;
+  --color-ink-900: #0b0b17;
+  --color-ink-800: #141427;
+  --color-ink-700: #1d1d38;
+  --color-ink-600: #2a2a4d;
+  --color-ink-500: #3b3b66;
+  --color-tile-correct: #22a559;
+  --color-tile-present: #c9a51c;
+  --color-tile-absent: #3a3a52;
+  --animate-pop: pop 120ms ease-out;
+  --animate-shake: shake 400ms ease-in-out;
+  --animate-flip: flip 500ms ease-in-out both;
+  --animate-bounce-in: bounce-in 600ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  --animate-float: float 3s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-8px); }
+  40%, 60% { transform: translateX(8px); }
+}
+@keyframes flip {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+@keyframes bounce-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-ink-900 text-slate-100 font-sans antialiased;
+  background-image:
+    radial-gradient(60rem 30rem at 10% -10%, rgb(99 102 241 / 0.18), transparent 60%),
+    radial-gradient(50rem 30rem at 110% 10%, rgb(236 72 153 / 0.12), transparent 60%);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+@utility card {
+  @apply rounded-2xl border border-white/8 bg-ink-800/80 shadow-xl shadow-black/30 backdrop-blur;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition
+    active:scale-95 disabled:opacity-40 disabled:pointer-events-none select-none;
+}
+@utility btn-primary { @apply btn bg-indigo-500 text-white hover:bg-indigo-400 shadow-lg shadow-indigo-500/25; }
+@utility btn-ghost { @apply btn bg-white/5 text-slate-200 hover:bg-white/10; }
+@utility input {
+  @apply w-full rounded-xl border border-white/10 bg-ink-950/60 px-4 py-3 text-lg outline-none
+    focus:border-indigo-400 focus:ring-2 focus:ring-indigo-400/30;
+}
+.font-display { letter-spacing: 0.02em; }
