@@ -1,0 +1,169 @@
+# Guesstimate question bank. One question per line:   emoji | question | answer | unit
+# Answers must be positive numbers (scored on a log scale). Plain digits, decimals or 1e9 notation.
+# Build: node scripts/build-guess-questions.ts  → worker/games/guess/data/questions.json
+# Adding/removing lines reshuffles FUTURE daily picks: ship changes just after midnight Jerusalem time.
+
+## Earth & places
+🏔️ | How tall is Mount Everest? | 8849 | m
+🌊 | How deep is the Mariana Trench at its deepest point? | 10935 | m
+🏞️ | How long is the Nile River? | 6650 | km
+🌳 | How long is the Amazon River? | 6400 | km
+🌍 | How long is the Earth's equator? | 40075 | km
+🌍 | What is the diameter of the Earth? | 12742 | km
+🏜️ | What is the area of the Sahara Desert? | 9200000 | km²
+🇷🇺 | What is the area of Russia? | 17100000 | km²
+🇮🇱 | What is the area of Israel (incl. the Golan Heights and East Jerusalem)? | 22072 | km²
+🇻🇦 | What is the area of Vatican City? | 0.44 | km²
+💧 | What percentage of the Earth's surface is covered by water? | 71 | %
+🏝️ | How many islands does Indonesia have? | 17508 | islands
+🇫🇮 | How many lakes does Finland have (bigger than half a hectare)? | 187888 | lakes
+🌋 | How tall is Mount Kilimanjaro? | 5895 | m
+⛰️ | How tall is Mont Blanc? | 4806 | m
+🌊 | What is the average depth of the ocean? | 3688 | m
+🧂 | How far below sea level is the surface of the Dead Sea? | 430 | m
+🌊 | What is the area of the Pacific Ocean? | 165000000 | km²
+🗺️ | How many countries are members of the United Nations? | 193 | countries
+🗣️ | About how many languages are spoken in the world today? | 7000 | languages
+🌧️ | How much rain falls per year in Mawsynram, India, the wettest place on Earth? | 11870 | mm
+🌪️ | What is the fastest wind gust ever recorded (Barrow Island, 1996)? | 408 | km/h
+🥵 | What is the highest air temperature ever recorded on Earth (Death Valley)? | 56.7 | °C
+🥶 | How many degrees below zero was the coldest temperature ever recorded (Antarctica)? | 89.2 | °C
+🌋 | How hot is fresh lava, roughly? | 1100 | °C
+🧊 | What percentage of an iceberg is underwater? | 90 | %
+🏄 | How tall was the biggest wave ever surfed (Nazaré, 2020)? | 26.2 | m
+🌳 | How tall is Hyperion, the tallest known tree? | 116 | m
+🌲 | How old is Methuselah, the oldest known non-clonal tree (a bristlecone pine)? | 4800 | years
+🌳 | About how many trees are there on Earth? | 3000000000000 | trees
+🏖️ | About how many grains of sand are there on all of Earth's beaches (a famous estimate)? | 7.5e18 | grains
+🌍 | How old is the Earth? | 4540000000 | years
+🦖 | How many years ago did the (non-bird) dinosaurs go extinct? | 66000000 | years
+
+## People
+🌍 | How many people lived on Earth in 2024? | 8100000000 | people
+🇮🇱 | How many people lived in Israel at the end of 2024? | 10000000 | people
+🇨🇳 | How many people lived in China in 2023? | 1410000000 | people
+🇮🇸 | How many people live in Iceland? | 390000 | people
+🗽 | How many people live in New York City (the five boroughs)? | 8300000 | people
+🗼 | How many people live in the Greater Tokyo Area? | 37000000 | people
+🇻🇦 | How many people live in Vatican City? | 800 | people
+👪 | About how many people have EVER lived on Earth (Population Reference Bureau estimate)? | 117000000000 | people
+💬 | About how many words does an average person speak per day? | 16000 | words
+😴 | If you live to 79, about how many years will you spend asleep? | 26 | years
+🎂 | How many days old is someone on their 80th birthday? | 29220 | days
+
+## Human body
+🦴 | How many bones are in the adult human body? | 206 | bones
+🦷 | How many teeth does an adult have (including wisdom teeth)? | 32 | teeth
+💪 | Roughly how many skeletal muscles are in the human body? | 600 | muscles
+🫀 | About how many times does a human heart beat in one day? | 100000 | beats
+🧠 | How many neurons are in the human brain? | 86000000000 | neurons
+🩸 | How many litres of blood are in an adult's body? | 5 | litres
+💇 | About how many hairs are on a human head? | 100000 | hairs
+🧬 | About how many protein-coding genes are in the human genome? | 20000 | genes
+🧫 | About how many human cells make up your body (2016 estimate)? | 30000000000000 | cells
+🦶 | About how many sweat glands do your two feet have together? | 250000 | glands
+🏃 | How long is a marathon? | 42.195 | km
+
+## Animals
+🐋 | How long can a blue whale grow? | 30 | m
+🐋 | How much does a large adult blue whale weigh? | 150 | tonnes
+🐘 | How much does an adult male African elephant weigh? | 6000 | kg
+🐘 | How long is an elephant's pregnancy? | 650 | days
+🦒 | How tall is an adult male giraffe? | 5.5 | m
+👅 | How long is a giraffe's tongue? | 50 | cm
+🐆 | What is a cheetah's top speed? | 110 | km/h
+🦅 | How fast can a peregrine falcon dive? | 390 | km/h
+🐜 | About how many ants live on Earth (2022 estimate)? | 20000000000000000 | ants
+🐙 | How many hearts does an octopus have? | 3 | hearts
+🐝 | How many eyes does a honeybee have? | 5 | eyes
+🐈 | How many hours a day does a cat sleep on average? | 15 | hours
+🐨 | How many hours a day can a koala sleep? | 20 | hours
+🐳 | How long can a sperm whale hold its breath? | 90 | minutes
+🦘 | How far can a red kangaroo jump in one leap? | 8 | m
+🪶 | What is the wingspan of a wandering albatross? | 3.5 | m
+🐧 | How tall is an adult emperor penguin? | 115 | cm
+🦖 | How much did a Tyrannosaurus rex weigh? | 8000 | kg
+🦋 | About how many insect species have been described by scientists? | 1000000 | species
+🕷️ | About how many spider species are known? | 50000 | species
+🐟 | About how many fish species are known? | 35000 | species
+🐔 | How many eggs does a commercial laying hen lay per year? | 300 | eggs
+
+## Space & physics
+🌙 | How far is the Moon from Earth on average? | 384400 | km
+☀️ | How far is the Sun from Earth on average? | 149600000 | km
+🌙 | What is the diameter of the Moon? | 3474 | km
+☀️ | How many seconds does sunlight take to reach Earth? | 499 | seconds
+☀️ | How many Earths would fit inside the Sun (by volume)? | 1300000 | Earths
+☀️ | How hot is the surface of the Sun? | 5500 | °C
+🔴 | How long is a year on Mars, in Earth days? | 687 | days
+🟡 | How many Earth days does Venus take to spin around once? | 243 | days
+🔵 | How many Earth years does Neptune take to orbit the Sun? | 165 | years
+🌌 | How old is the universe? | 13800000000 | years
+✨ | About how many stars are in the Milky Way? | 200000000000 | stars
+💡 | How fast does light travel? | 299792 | km/s
+🔊 | How fast does sound travel in air (at 20 °C)? | 343 | m/s
+⚡ | About how many lightning strikes hit the Earth every second? | 44 | strikes
+🛰️ | How high above the Earth does the International Space Station fly? | 400 | km
+🛰️ | How many minutes does the ISS take to go once around the Earth? | 92 | minutes
+🚀 | How fast must a spacecraft go to stay in low Earth orbit? | 28000 | km/h
+🧪 | How many elements are on the periodic table? | 118 | elements
+🏔️ | At what temperature does water boil on top of Mount Everest? | 70 | °C
+
+## Buildings & engineering
+🗼 | How tall is the Eiffel Tower? | 330 | m
+🗼 | How many steps go from the ground to the top of the Eiffel Tower? | 1665 | steps
+🏙️ | How tall is the Burj Khalifa? | 828 | m
+🗽 | How tall is the Statue of Liberty, including its pedestal? | 93 | m
+🗽 | How many steps lead up to the crown of the Statue of Liberty? | 354 | steps
+🧱 | How long is the Great Wall of China, counting all its branches? | 21196 | km
+🔺 | How tall was the Great Pyramid of Giza when it was built? | 146.6 | m
+🔺 | About how many stone blocks make up the Great Pyramid of Giza? | 2300000 | blocks
+🗿 | About how many moai statues are on Easter Island? | 900 | statues
+👑 | How many rooms does Buckingham Palace have? | 775 | rooms
+🌉 | How long is the Golden Gate Bridge? | 2737 | m
+🚄 | How long is the Channel Tunnel between England and France? | 50 | km
+🚢 | How long was the Titanic? | 269 | m
+✈️ | At what altitude do passenger jets usually cruise? | 11000 | m
+✈️ | How many passengers is an Airbus A380 certified to carry? | 853 | passengers
+🏟️ | How many seats does the Narendra Modi Stadium, the world's biggest, have? | 132000 | seats
+🏊 | How many litres of water are in an Olympic swimming pool? | 2500000 | litres
+🎨 | How tall is the Mona Lisa painting? | 77 | cm
+
+## Food
+☕ | About how many cups of coffee are drunk worldwide every day? | 2250000000 | cups
+🧀 | How many litres of milk does it take to make 1 kg of hard cheese? | 10 | litres
+🥩 | About how many litres of water does it take to produce 1 kg of beef? | 15400 | litres
+🍔 | About how many calories are in a Big Mac? | 550 | kcal
+🍌 | How many calories are in a medium banana? | 105 | kcal
+🍎 | About how many varieties of apple exist? | 7500 | varieties
+🌶️ | How hot is a Carolina Reaper on the Scoville scale (average)? | 1641000 | SHU
+🍝 | About how many pasta shapes exist? | 350 | shapes
+🌽 | About how many kernels are on an ear of corn? | 800 | kernels
+🍓 | About how many seeds are on the outside of a strawberry? | 200 | seeds
+🍉 | How heavy was the heaviest watermelon ever grown? | 159 | kg
+🎃 | How heavy was the heaviest pumpkin ever grown (2023)? | 1247 | kg
+
+## Culture, sport & games
+🎹 | How many keys does a standard piano have? | 88 | keys
+♟️ | How many different ways can White and Black play their first move each in chess? | 400 | ways
+🃏 | How many different orders can a 52-card deck be shuffled into? | 8.07e67 | orders
+🧩 | How many positions can a Rubik's Cube be in? | 4.3e19 | positions
+🔢 | How many different 4-digit PIN codes are possible? | 10000 | codes
+🔐 | How many 8-letter passwords can be made from lowercase letters a–z? | 208827064576 | passwords
+💰 | How many Bitcoins will ever exist? | 21000000 | bitcoins
+🎮 | How many copies of Minecraft had been sold by 2023? | 300000000 | copies
+📚 | About how many words are in all seven Harry Potter books together? | 1084000 | words
+📕 | About how many books has Agatha Christie sold? | 2000000000 | books
+🖼️ | About how many oil paintings did Vincent van Gogh make? | 860 | paintings
+🎬 | How long is the movie Titanic (1997)? | 194 | minutes
+📺 | How many episodes of Friends were made? | 236 | episodes
+🏅 | How many Olympic gold medals did Michael Phelps win? | 23 | medals
+⚽ | How many goals did Pelé score in his career (Guinness count)? | 1279 | goals
+🏀 | How high is a basketball hoop? | 305 | cm
+🎾 | How fast was the fastest tennis serve ever recorded? | 263 | km/h
+🚴 | How long is the Tour de France, roughly? | 3500 | km
+📧 | About how many emails are sent worldwide every day? | 350000000000 | emails
+🔍 | About how many Google searches happen every day? | 8500000000 | searches
+🚗 | About how many cars are there in the world? | 1450000000 | cars
+🕰️ | How many seconds are in a (non-leap) year? | 31536000 | seconds
+🥇 | How much gold has been mined in all of human history? | 212000 | tonnes

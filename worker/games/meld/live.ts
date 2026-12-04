@@ -4,7 +4,7 @@ import { meldGroups, type MeldLiveAction, type MeldLiveOptions, type MeldLiveRou
 import { LATE_GRACE_MS } from '../../../shared/games/rare/logic';
 import { shuffle } from '../../../shared/rng';
 import type { LiveGame, LiveOutcome } from '../types';
-import { placementsByTotal } from '../placements';
+import { clampInt, placementsByTotal } from '../placements';
 import { PROMPTS, promptById, promptInfo } from '../rare/prompts';
 import { crowdFavourites, meldAnswer } from './server';
 
@@ -58,8 +58,7 @@ export const meldLive: LiveGame<MeldLiveState, MeldLiveAction, MeldLiveOptions> 
   defaultOptions: { prompts: 7, seconds: 20 },
   sanitizeOptions(raw) {
     const o = (raw ?? {}) as Partial<MeldLiveOptions>;
-    const clamp = (v: unknown, lo: number, hi: number, d: number) => Math.min(hi, Math.max(lo, Math.round(Number(v) || d)));
-    return { prompts: clamp(o.prompts, 3, 10, 7), seconds: clamp(o.seconds, 10, 60, 20) };
+    return { prompts: clampInt(o.prompts, 3, 10, 7), seconds: clampInt(o.seconds, 10, 60, 20) };
   },
 
   init(players, options, ctx) {
