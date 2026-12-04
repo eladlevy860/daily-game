@@ -1,0 +1,65 @@
+# Champion-dle data report
+
+Built from Data Dragon 16.23.1, the LoL Wiki (Module:ChampionData + Universe pages) and the Riot Universe index.
+173 champions. Notes and disagreements between sources (please skim these):
+
+- **Ahri**: species "Vesani" grouped as "Vastaya"
+- **Aphelios**: several pronouns on the wiki ("<ul> <li>He/Him </li> <li>She/Her </li> </ul>"): used the first → Male
+- **Aurelion Sol**: species "Celestial Dragon" grouped as "Dragon"
+- **Aurora**: no pronoun field on the wiki; its biography uses she/her 60× and he/him 11× → Female
+- **Aurora**: species "Bryni" grouped as "Vastaya"
+- **Blitzcrank**: pronoun "They/Them" → gender "Other"
+- **Blitzcrank**: species "Techmaturgical" grouped as "Golem"
+- **Briar**: species "Blood Golem" grouped as "Golem"
+- **Briar**: resource: Data Dragon "Fury", wiki "Frenzy" — using the wiki
+- **Cho'Gath**: pronoun "It/Its" → gender "Other"
+- **Dr. Mundo**: resource: Data Dragon "None", wiki "Health" — using the wiki
+- **Evelynn**: several pronouns on the wiki ("She/Her, formerly It/Its"): used the first → Female
+- **Fiddlesticks**: pronoun "It" → gender "Other"
+- **Fizz**: Riot Universe faction "Runeterra" not in wiki regions [Bilgewater] — kept the wiki regions
+- **Galio**: species "Petricite" grouped as "Golem"
+- **Gnar**: range: Data Dragon says Melee (175), wiki says Ranged — using the wiki
+- **Hecarim**: species "Wraith" grouped as "Undead"
+- **Ivern**: species "Spirit Tree" grouped as "Spirit"
+- **Jayce**: range: Data Dragon says Melee (125), wiki says Ranged — using the wiki
+- **Jinx**: no pronoun field on the wiki; its biography uses she/her 812× and he/him 240× → Female
+- **Kalista**: species "Wraith" grouped as "Undead"
+- **Karma**: species "Reincarnated Spirit" grouped as "Spirit"
+- **Karthus**: species "Wraith" grouped as "Undead"
+- **Kindred**: several pronouns on the wiki ("She/Her He/Him <br> They/Them"): used the first → Female
+- **Kled**: several pronouns on the wiki ("He/Him <br> He/She/It"): used the first → Male
+- **Lillia**: species "Fae Fawn" grouped as "Spirit"
+- **Lillia**: range: Data Dragon says Ranged (325), wiki says Melee — using the wiki
+- **Malphite**: pronoun "{{tt|It/Its <ref>[https://twitter.com/LaurieGoulding/status/1387597398638161921?s=19 Laurie Goulding on the pronouns and perception of Malphite] - Twitter</ref>" → gender "Other"
+- **Malphite**: species "Elemental Golem" grouped as "Golem"
+- **Maokai**: species "Treant" grouped as "Spirit"
+- **Mordekaiser**: species "Revenant" grouped as "Undead"
+- **Nami**: species "Marai" grouped as "Vastaya"
+- **Nasus**: species "God-Warrior" grouped as "Ascended"
+- **Nautilus**: species "Revenant" grouped as "Undead"
+- **Neeko**: several pronouns on the wiki ("She/Her He/Him <br> They/Them"): used the first → Female
+- **Neeko**: species "Oovi-Kat" grouped as "Vastaya"
+- **Nocturne**: pronoun "It" → gender "Other"
+- **Nunu & Willump**: no pronoun field on the wiki; its biography uses she/her 20× and he/him 98× → Male
+- **Orianna**: species "Techmaturgical" grouped as "Golem"
+- **Pyke**: species "Revenant" grouped as "Undead"
+- **Rakan**: species "Lhotlan" grouped as "Vastaya"
+- **Rek'Sai**: species "Xer'Sai" grouped as "Voidborn"
+- **Rek'Sai**: resource: Data Dragon "Rage", wiki "Fury" — using the wiki
+- **Renekton**: species "God-Warrior" grouped as "Ascended"
+- **Rengar**: species "Kiilash" grouped as "Vastaya"
+- **Senna**: species "Wraith" grouped as "Undead"
+- **Shyvana**: species "Terrestrial Dragon" grouped as "Dragon"
+- **Sion**: species "Revenant" grouped as "Undead"
+- **Smolder**: species "Terrestrial Dragon" grouped as "Dragon"
+- **Smolder**: Riot Universe faction "Runeterra" not in wiki regions [Noxus, Camavor] — kept the wiki regions
+- **Thresh**: species "Wraith" grouped as "Undead"
+- **Twitch**: species "Plague Rat" grouped as "Rat"
+- **Varus**: several pronouns on the wiki ("He/Him <br> They/Them"): used the first → Male
+- **Viego**: species "Wraith" grouped as "Undead"
+- **Warwick**: species "Chemical beast" grouped as "Chemically Altered"
+- **Wukong**: species "Shimon" grouped as "Vastaya"
+- **Xayah**: species "Lhotlan" grouped as "Vastaya"
+- **Zac**: species "Ooze Golem" grouped as "Golem"
+- **Zac**: resource: Data Dragon "None", wiki "Health" — using the wiki
+- **Mega Gnar**: on the wiki but not in Data Dragon (unreleased?): skipped

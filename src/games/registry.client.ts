@@ -3,9 +3,11 @@ import type { ClientGame } from './types';
 import { wordleClient } from './wordle/client';
 import { pufferClient } from './puffer/client';
 import { rareClient } from './rare/client';
+import { champClient } from './champ/client';
 
 export const clientGames: Record<string, ClientGame> = {
   [wordleClient.meta.id]: wordleClient,
   [rareClient.meta.id]: rareClient,
+  [champClient.meta.id]: champClient,
   [pufferClient.meta.id]: pufferClient,
 };
