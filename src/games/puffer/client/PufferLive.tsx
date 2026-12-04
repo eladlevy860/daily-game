@@ -102,7 +102,7 @@ export default function PufferLive({ room, me, conn, act }: LiveProps) {
         </motion.div>
 
         {/* table */}
-        <div className="relative mx-auto mt-1 aspect-square w-full max-w-[24rem]">
+        <div className="relative mx-auto mt-5 aspect-square w-full max-w-[24rem]">
           {seats.map((id) => {
             const { x, y } = seatPos(id);
             const out = !g.alive.includes(id);
