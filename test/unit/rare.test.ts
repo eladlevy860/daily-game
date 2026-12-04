@@ -10,7 +10,7 @@ const first = (id: string, tier: number) => promptById(id).answers[String(tier)]
 
 describe('prompt bank', () => {
   it('every prompt is well formed and every listed answer matches itself at its own tier', () => {
-    expect(PROMPTS.length).toBeGreaterThanOrEqual(10);
+    expect(PROMPTS.length).toBeGreaterThanOrEqual(100);
     for (const p of PROMPTS) {
       expect(p.answers['1']?.length, p.id).toBeGreaterThan(0);
       for (const [t, list] of Object.entries(p.answers))
