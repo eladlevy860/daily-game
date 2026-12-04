@@ -5,7 +5,8 @@ import { wordleMeta } from './wordle/meta';
 import { pufferMeta } from './puffer/meta';
 import { rareMeta } from './rare/meta';
 import { champMeta } from './champ/meta';
+import { meldMeta } from './meld/meta';
 
-export const ALL_GAMES: GameMeta[] = [wordleMeta, rareMeta, champMeta, pufferMeta];
+export const ALL_GAMES: GameMeta[] = [wordleMeta, rareMeta, champMeta, meldMeta, pufferMeta];
 
 export const gameMeta = (id: string): GameMeta | undefined => ALL_GAMES.find((g) => g.id === id);

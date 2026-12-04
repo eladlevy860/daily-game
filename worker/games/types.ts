@@ -50,7 +50,7 @@ export interface PlayCtx {
 export interface LiveCtx {
   now: number;
   rng: Rng;
-  /** prompt ids live games should avoid (today's daily), so a room never spoils the daily */
+  /** content ids (prompts, questions) used by today's dailies: live games skip them (no spoilers) */
   avoid?: string[];
 }
 

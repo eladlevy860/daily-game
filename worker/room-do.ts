@@ -8,8 +8,7 @@ import { liveGames } from './games/registry.server';
 import type { LiveCtx, LiveGame } from './games/types';
 import { hash32, mulberry32 } from '../shared/rng';
 import { dayKey } from '../shared/day';
-import { dailyPromptIds } from './games/rare/prompts';
-import { PROMPTS_PER_GAME } from '../shared/games/rare/logic';
+import { dailyAvoidIds } from './games/daily-avoid';
 import { rankAndScore } from '../shared/scoring';
 import {
   ROOM_CLOSE,
@@ -73,8 +72,8 @@ export class RoomDO extends DurableObject<Env> {
     return {
       now,
       rng: mulberry32(hash32(`${this.state!.code}|${this.state!.seq}|${now}`)),
-      // live games never use today's Rare Answers daily prompts (no spoilers)
-      avoid: dailyPromptIds(this.env.DAILY_SECRET, dayKey(now), PROMPTS_PER_GAME),
+      // live games never use today's daily prompts/questions (no spoilers)
+      avoid: dailyAvoidIds(this.env.DAILY_SECRET, dayKey(now)),
     };
   }
 
