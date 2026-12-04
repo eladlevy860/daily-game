@@ -1,0 +1,22 @@
+Wordle word lists in this project are derived from:
+
+1. ENABLE (Enhanced North American Benchmark Lexicon) — public domain.
+
+2. SCOWL (Spell Checker Oriented Word Lists), version 2020.12.07, by Kevin Atkinson.
+
+   Copyright 2000-2018 by Kevin Atkinson
+
+   Permission to use, copy, modify, distribute and sell these word
+   lists, the associated scripts, the output created from the scripts,
+   and its documentation for any purpose is hereby granted without fee,
+   provided that the above copyright notice appears in all copies and
+   that both that copyright notice and this permission notice appear in
+   supporting documentation. Kevin Atkinson makes no representations
+   about the suitability of this array for any purpose. It is provided
+   "as is" without express or implied warranty.
+
+   SCOWL incorporates material from the Moby Words II project (public domain),
+   12Dicts by Alan Beale, and other sources; see the full SCOWL Copyright file at
+   http://wordlist.aspell.net/scowl-readme/ for details.
+
+Regenerate with scripts/build-wordlists.mjs.
