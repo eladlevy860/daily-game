@@ -114,14 +114,17 @@ until `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` GitHub secrets exist (the
 knows the passcode. **Never write the passcode, the daily secret or any API token into this (public) repo.**
 **Do not change `DAILY_SECRET`**: that would change today's answers and log everyone out.
 
-**Git:** Phases 1 and 2 are merged to `main` (PR #1, PR #2). Phase 3 was built on
-`claude/sharp-ramanujan-ky4gwz` and is **not merged to `main`**; ask the user before merging.
+**Git:** Phases 1–3 are merged to `main` (PR #1, #2, #3). Start each new phase on a fresh branch from
+`main`; ask the user before merging. Last deploy: end of Phase 3 (all Phase 3 games are live).
 
 **How deploys are done (from a Claude Code cloud session):**
 - The session must run in the personal cloud environment **"daily-game"**. It allows `api.cloudflare.com`,
   `daily-game.elad860.workers.dev` and the champion data hosts (`ddragon.leagueoflegends.com`,
   `wiki.leagueoflegends.com`, `universe-meeps.leagueoflegends.com`); the Default environment blocks them.
 - The Cloudflare API token must reach wrangler as the `CLOUDFLARE_API_TOKEN` **environment variable**.
+  At the start of a deploy, check `echo ${CLOUDFLARE_API_TOKEN:+set}`. If it isn't set, ask the user to add
+  it as an environment variable of the "daily-game" environment (then restart/new session). Never ask
+  them to paste it in chat and never commit it.
   Do **NOT** save it as a *Network secret* for `api.cloudflare.com` (`request_credential`): the proxy then
   overwrites EVERY `Authorization` header to that host, including the short-lived upload JWT wrangler uses
   for `/workers/assets/upload`, so the deploy fails with `401 Unauthorized` on asset upload. If such a
@@ -141,7 +144,7 @@ knows the passcode. **Never write the passcode, the daily secret or any API toke
 - [x] **Phase 2**: RoomDO (lobby, ready, host options/kick/migration, reconnect, spectators, alarms,
   results → leaderboard, open rooms on hub), Pass the Puffer (40 categories), `shared/fuzzy.ts`.
   Tests: 35 passing (unit + workerd integration incl. 3-player disconnect/reconnect).
-- [x] **Phase 3**:
+- [x] **Phase 3** (merged + deployed):
   - **Rare Answers** (`rare`: daily, solo, live). Prompt bank `worker/games/rare/data/prompts.json` is
     built from `scripts/rare-prompts/*.txt` by `node scripts/build-rare-prompts.ts` (102 prompts,
     ~14.8k tiered answers; the spec asked for ~150, so more can be added). `worker/games/rare/prompts.ts`
@@ -163,6 +166,14 @@ knows the passcode. **Never write the passcode, the daily secret or any API toke
     flow are gone.
   - `PuzzleGame.move/view` now get `ctx: { now }` (server time for timed games).
   - Tests: 53 passing (unit + workerd integration).
+
+### Open feedback from Phase 3 (ask the user at the start of the next chat)
+- Did they play-test the deployed Phase 3 games? (Rare Answers daily + live, Champion-dle, new puffer.)
+  The user asked for the puffer rebuild because v1 "did not feel good": check how v2 feels.
+- `docs/champion-data-report.md` (60 notes) awaits their review. Open judgment call: Kindred is "Female"
+  (first wiki pronoun); they may want "Other". Fixes go in the builder, then rebuild; ship just after
+  midnight Jerusalem time (reshuffle caveat below).
+- Rare Answers has 102 prompts (spec: ~150). More can be added via `scripts/rare-prompts/*.txt`.
 
 ### Next: Phase 4, original games. **Waiting for the user to pick ≥3** of:
 Mind Meld (daily+live; 1 pt per friend matching your answer; reuses Rare Answers prompts), Order Up
