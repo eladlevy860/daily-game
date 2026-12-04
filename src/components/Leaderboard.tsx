@@ -19,7 +19,7 @@ export function Leaderboard() {
   const max = Math.max(1, ...rows.map((r) => r.points));
   return (
     <section className="card p-4">
-      <div className="mb-3 flex items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-xl">Leaderboard</h2>
         <div className="flex rounded-lg bg-black/30 p-0.5 text-sm">
           {TABS.map((t) => (

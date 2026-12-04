@@ -28,6 +28,11 @@ const TILE: Record<LetterState, string> = {
   present: 'bg-tile-present border-tile-present',
   absent: 'bg-tile-absent border-tile-absent',
 };
+const KEY: Record<LetterState, string> = {
+  correct: 'bg-tile-correct',
+  present: 'bg-tile-present',
+  absent: 'bg-ink-950/70 text-slate-500',
+};
 const FLIP_MS = 300;
 
 export default function WordleGame({ mode }: PlayProps) {
@@ -296,7 +301,7 @@ function Key({
       }}
       className={`flex h-14 items-center justify-center rounded-lg font-bold uppercase transition active:scale-90 ${
         wide ? 'min-w-[3.5rem] flex-[1.5] px-2 text-xs' : 'flex-1 text-base sm:max-w-[2.75rem]'
-      } ${state ? TILE[state] : 'bg-ink-600 hover:bg-ink-500'}`}
+      } ${state ? KEY[state] : 'bg-[#4d4d78] hover:bg-[#5c5c8c]'}`}
     >
       {children}
     </button>
