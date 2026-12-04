@@ -22,17 +22,27 @@ export interface PuzzleGame<P = any, S = any, M = any, V = any> {
   generateDaily(ctx: { secret: string; day: string }): P;
   generateSolo(rng: Rng): P;
   initState(puzzle: P): S;
-  /** Apply a move; return an error string for invalid moves (state unchanged). */
-  move(puzzle: P, state: S, move: M): { state: S } | { error: string };
+  /** Apply a move; return an error string for invalid moves (state unchanged). ctx.now = server time. */
+  move(puzzle: P, state: S, move: M, ctx: PlayCtx): { state: S } | { error: string };
   isDone(state: S): boolean;
   /** Client view. MUST NOT leak the answer unless isDone(state). */
-  view(puzzle: P, state: S): V;
+  view(puzzle: P, state: S, ctx: PlayCtx): V;
   result(puzzle: P, state: S): PuzzleResult;
   /**
    * Spoiler-free live progress shown to friends WHILE they play (e.g. Wordle colours without
    * letters). Must never reveal the answer or anything that helps solve it.
    */
   progress(state: S): unknown;
+  /**
+   * Optional: scores that depend on the other players (e.g. Rare Answers halves shared answers).
+   * Called with every finished player's stored result whenever the daily match is re-ranked;
+   * returns the new result per player (same shape as result()).
+   */
+  groupAdjust?(results: { profileId: string; summary: unknown }[]): Record<string, Omit<PuzzleResult, 'qualified'>>;
+}
+
+export interface PlayCtx {
+  now: number;
 }
 
 // ------------------------------------------------------------------ live (room) games
@@ -40,6 +50,8 @@ export interface PuzzleGame<P = any, S = any, M = any, V = any> {
 export interface LiveCtx {
   now: number;
   rng: Rng;
+  /** prompt ids live games should avoid (today's daily), so a room never spoils the daily */
+  avoid?: string[];
 }
 
 export interface LiveOutcome {

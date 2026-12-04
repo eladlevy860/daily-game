@@ -3,7 +3,8 @@
 import type { GameMeta } from './types';
 import { wordleMeta } from './wordle/meta';
 import { pufferMeta } from './puffer/meta';
+import { rareMeta } from './rare/meta';
 
-export const ALL_GAMES: GameMeta[] = [wordleMeta, pufferMeta];
+export const ALL_GAMES: GameMeta[] = [wordleMeta, rareMeta, pufferMeta];
 
 export const gameMeta = (id: string): GameMeta | undefined => ALL_GAMES.find((g) => g.id === id);

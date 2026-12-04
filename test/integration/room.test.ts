@@ -4,6 +4,7 @@ import { BASE, api, login } from './helpers';
 import type { RoomServerMsg, RoomView } from '../../shared/room';
 import type { PufferView } from '../../shared/games/puffer/logic';
 import { GAME_GRACE_MS } from '../../worker/room-do';
+import { promptById } from '../../worker/games/rare/prompts';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -73,12 +74,16 @@ describe('live room: 3 players, disconnect + reconnect', () => {
     B.send({ t: 'ready', ready: true });
     C.send({ t: 'ready', ready: true });
     await A.until((r) => r.players.filter((p) => p.ready).length === 2, 'ready');
-    A.send({ t: 'options', options: { rounds: 1 } });
+    A.send({ t: 'options', options: { lives: 1 } });
     A.send({ t: 'start' });
     r = await C.until((r) => r.phase === 'playing', 'playing');
     const g = r.game as PufferView;
     expect(g.players.sort()).toEqual([a, b, c].sort());
-    expect(JSON.stringify(r)).not.toContain('fuseMs');
+    expect(g.phase).toBe('countdown');
+    // the answer list never reaches clients
+    const firstPrompt = promptById(g.prompt.id);
+    const anAnswer = firstPrompt.answers['1'][0].split('|')[0];
+    expect(JSON.stringify(r)).not.toContain(firstPrompt.answers['6']?.[0]?.split('|')[0] ?? '@@none');
 
     // B "refreshes": socket drops, others see B offline, game keeps going
     B.ws.close(1000, 'refresh');
@@ -89,11 +94,20 @@ describe('live room: 3 players, disconnect + reconnect', () => {
     expect((r.game as PufferView).alive).toContain(b);
     await A.until((r) => r.players.find((p) => p.id === b)?.connected === true, 'B online again');
 
-    // the holder answers and the puffer moves on
+    // skip the 3-2-1 countdown, then the holder answers and the puffer moves on
+    const roomStub: any = env.ROOM.get(env.ROOM.idFromName(code));
+    await (runInDurableObject as any)(roomStub, async (inst: any) => {
+      inst.state.game.phaseEndsAt = Date.now() - 1;
+    });
+    await runDurableObjectAlarm(roomStub);
+    r = await A.until((r) => (r.game as PufferView).phase === 'playing', 'playing phase');
     const holder = (r.game as PufferView).holder;
     const sock = { [a]: A, [b]: B2, [c]: C }[holder]!;
-    sock.send({ t: 'action', action: { type: 'answer', text: 'banana' } });
-    r = await A.until((r) => (r.game as PufferView).answers.length === 1, 'answer');
+    sock.msgs.length = 0; // forget older errors
+    sock.send({ t: 'action', action: { type: 'answer', text: 'definitely not an answer zzz' } });
+    expect(await sock.error()).toMatch(/Not on our list/);
+    sock.send({ t: 'action', action: { type: 'answer', text: anAnswer } });
+    r = await A.until((r) => (r.game as PufferView).said.length === 1, 'answer');
     expect((r.game as PufferView).holder).not.toBe(holder);
 
     // C disconnects for longer than the grace period -> knocked out of the round

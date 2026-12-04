@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { pufferServer as P, type PufferState } from '../../worker/games/puffer/server';
+import { pufferServer as P, turnMs, type PufferState } from '../../worker/games/puffer/server';
+import { promptById } from '../../worker/games/rare/prompts';
 import { mulberry32 } from '../../shared/rng';
-import { FUSE_MAX_MS, INTERMISSION_MS } from '../../shared/games/puffer/logic';
+import { COUNTDOWN_MS, METER_MAX, POP_MS, SPEEDS } from '../../shared/games/puffer/logic';
 
 let now = 1_000_000;
 const ctx = () => ({ now, rng: mulberry32(now) });
@@ -21,124 +22,100 @@ function advance(s: PufferState, ms: number): PufferState {
   now = end;
   return s;
 }
-/** run wake-ups until the current puffer explodes on whoever holds it */
-function pop(s: PufferState): PufferState {
-  const seq = s.eventSeq;
-  for (let i = 0; i < 100; i++) {
-    const w = P.nextWake(s);
-    if (w == null || w > now + FUSE_MAX_MS + 1) break;
-    now = Math.max(now, w);
-    s = P.tick(s, ctx());
-    if (s.events.some((e) => e.id > seq && e.type === 'boom')) return s;
+/** an unused answer of the given tier for the current prompt */
+function answerOf(s: PufferState, tier: number): string {
+  const p = promptById(s.promptId);
+  const used = new Set(s.said.map((x) => x.canonical));
+  for (let t = tier; t >= 1; t--) {
+    const a = (p.answers[String(t)] ?? []).map((x) => x.split('|')[0]).find((x) => !used.has(x));
+    if (a) return a;
   }
-  throw new Error('no pop');
+  throw new Error('no answer left');
 }
-const nextPuffer = (s: PufferState) => advance(s, INTERMISSION_MS + 2000);
+const start = (players: string[], lives = 3) => advance(P.init(players, { lives, speed: 'normal' }, ctx()), COUNTDOWN_MS);
 
-describe('Pass the Puffer engine', () => {
-  it('hides the fuse length from every player view', () => {
-    const s = P.init(['a', 'b', 'c'], P.defaultOptions, ctx());
-    const v = JSON.stringify(P.view(s, 'a', now));
-    expect(v).not.toContain(String(s.fuseMs));
-    expect(v).not.toContain('fuseMs');
+describe('Pass the Puffer', () => {
+  it('starts with a countdown, then the holder gets a visible fuse', () => {
+    let s = P.init(['a', 'b', 'c'], { lives: 3, speed: 'normal' }, ctx());
+    expect(s.phase).toBe('countdown');
+    s = advance(s, COUNTDOWN_MS);
+    expect(s.phase).toBe('playing');
+    expect(s.turnEndsAt - s.turnStartedAt).toBe(SPEEDS.normal.start);
   });
 
-  it('passes the puffer on valid answers and rejects repeats and out-of-turn answers', () => {
-    let s = P.init(['a', 'b', 'c'], P.defaultOptions, ctx());
+  it('rejects wrong turns, unknown answers and repeats; valid answers pass it on with a shorter fuse', () => {
+    let s = start(['a', 'b', 'c']);
     const h = s.holder;
-    const other = s.players.find((p) => p !== h)!;
-    expect(P.action(s, other, { type: 'answer', text: 'x' }, ctx())).toEqual({ error: "It's not your turn" });
-    s = ok(P.action(s, h, { type: 'answer', text: 'Banana' }, ctx()));
+    const other = ['a', 'b', 'c'].find((p) => p !== h)!;
+    expect(P.action(s, other, { type: 'answer', text: answerOf(s, 1) }, ctx())).toEqual({ error: "It's not your turn" });
+    expect(P.action(s, h, { type: 'answer', text: 'zzqqxx not a thing' }, ctx())).toEqual({ error: 'Not on our list!' });
+    const first = answerOf(s, 1);
+    s = ok(P.action(s, h, { type: 'answer', text: first.toUpperCase() + 's' }, ctx())); // case + plural forgiven
     expect(s.holder).not.toBe(h);
-    expect(P.action(s, s.holder, { type: 'answer', text: 'bananas' }, ctx())).toEqual({ error: 'Already said!' });
+    expect(s.said).toHaveLength(1);
+    expect(s.turnEndsAt - s.turnStartedAt).toBe(turnMs('normal', 1));
+    expect(turnMs('normal', 1)).toBeLessThan(turnMs('normal', 0));
+    expect(P.action(s, s.holder, { type: 'answer', text: first }, ctx())).toMatchObject({ error: expect.stringMatching(/already said/) });
   });
 
-  it('2 players: a challenge alone rejects, and the puffer goes back to the answerer', () => {
-    let s = P.init(['a', 'b'], P.defaultOptions, ctx());
+  it('pops on the holder when the fuse runs out: a life lost, new prompt after the pause', () => {
+    let s = start(['a', 'b', 'c']);
     const h = s.holder;
-    const o = h === 'a' ? 'b' : 'a';
-    s = ok(P.action(s, h, { type: 'answer', text: 'zzqq nonsense' }, ctx()));
-    expect(s.holder).toBe(o);
-    s = ok(P.action(s, o, { type: 'challenge' }, ctx()));
-    expect(s.challenge).toBeNull(); // resolved instantly: only voter is the challenger
-    expect(s.answers[0].status).toBe('rejected');
-    expect(s.holder).toBe(h);
-    expect(s.runningSince).not.toBeNull(); // fuse resumed
+    const prompt = s.promptId;
+    s = advance(s, SPEEDS.normal.start + 2000);
+    expect(s.phase).toBe('popped');
+    expect(s.lives[h]).toBe(2);
+    expect(s.events.some((e) => e.type === 'pop' && e.who === h)).toBe(true);
+    // rare answers nobody said are revealed at the pop
+    expect(s.popped?.missed.length).toBeGreaterThan(0);
+    s = advance(s, POP_MS + COUNTDOWN_MS);
+    expect(s.phase).toBe('playing');
+    expect(s.promptId).not.toBe(prompt);
+    expect(s.holder).not.toBe(h);
   });
 
-  it('majority vote decides; ties keep the answer; fuse pauses during the vote', () => {
-    let s = P.init(['a', 'b', 'c', 'd'], P.defaultOptions, ctx());
-    const h = s.holder;
-    s = ok(P.action(s, h, { type: 'answer', text: 'something odd' }, ctx()));
-    const [x, y, z] = s.players.filter((p) => p !== h);
-    s = ok(P.action(s, x, { type: 'challenge' }, ctx())); // x: reject
-    expect(s.runningSince).toBeNull();
-    const before = s.burnedMs;
-    now += 5000;
-    s = P.tick(s, ctx());
-    expect(s.burnedMs).toBe(before); // paused
-    s = ok(P.action(s, y, { type: 'vote', accept: true }, ctx()));
-    s = ok(P.action(s, z, { type: 'vote', accept: true }, ctx())); // 2 accept vs 1 reject
-    expect(s.answers[0].status).toBe('ok');
-    expect(s.challenge).toBeNull();
-
-    // tie: 1 reject, 1 accept, 1 abstains (vote times out) -> answer stands
-    const h2 = s.holder;
-    s = ok(P.action(s, h2, { type: 'answer', text: 'another odd one' }, ctx()));
-    const [p1, p2] = s.players.filter((p) => p !== h2);
-    s = ok(P.action(s, p1, { type: 'challenge' }, ctx()));
-    s = ok(P.action(s, p2, { type: 'vote', accept: true }, ctx()));
-    s = advance(s, 10_001);
-    expect(s.answers[1].status).toBe('ok');
-  });
-
-  it('2 players: whoever holds it pops; game ends after all rounds with 2/1 points per round', () => {
-    let s = P.init(['a', 'b'], { rounds: 2, strict: false }, ctx());
-    const firstHolder = s.holder;
-    s = pop(s);
-    expect(s.roundsLog).toHaveLength(1);
-    expect(s.roundsLog[0].placements).toEqual([[firstHolder === 'a' ? 'b' : 'a'], [firstHolder]]);
-    s = nextPuffer(s);
-    expect(s.round).toBe(2);
-    expect(s.alive.sort()).toEqual(['a', 'b']);
-    s = pop(s);
-    expect(s.phase).toBe('done');
-    const total = s.totals.a + s.totals.b;
-    expect(total).toBe(6); // (2 + 1) per round
-    const out = P.outcome(s)!;
-    expect(out.placements.flat().sort()).toEqual(['a', 'b']);
-  });
-
-  it('6 players: one round = 5 pops, points 6/5/4/3/2/1 by elimination order', () => {
-    const six = ['a', 'b', 'c', 'd', 'e', 'f'];
-    let s = P.init(six, { rounds: 1, strict: false }, ctx());
-    const order: string[] = [];
-    for (let i = 0; i < 5; i++) {
-      order.push(s.holder);
-      s = pop(s);
-      if (i < 4) s = nextPuffer(s);
+  it('rare answers fill the meter; a full meter is an extra life', () => {
+    let s = start(['a', 'b'], 2);
+    let gained = false;
+    for (let i = 0; i < 8 && !gained; i++) {
+      s = ok(P.action(s, s.holder, { type: 'answer', text: answerOf(s, 6) }, ctx()));
+      gained = s.events.some((e) => e.type === 'life');
     }
-    expect(s.phase).toBe('done');
-    const winner = six.find((p) => !order.includes(p))!;
-    expect(s.totals[winner]).toBe(6);
-    expect(order.map((p) => s.totals[p])).toEqual([1, 2, 3, 4, 5]);
-    expect(P.outcome(s)!.placements[0]).toEqual([winner]);
+    expect(gained).toBe(true);
+    const who = s.events.find((e) => e.type === 'life')!.who!;
+    expect(s.lives[who]).toBe(3);
+    expect(s.meter[who]).toBeLessThan(METER_MAX);
+    expect(s.score[who]).toBeGreaterThan(0);
   });
 
-  it('a player leaving mid-round is knocked out and play continues; last one left ends the game', () => {
-    let s = P.init(['a', 'b', 'c'], { rounds: 3, strict: false }, ctx());
+  it('last player standing wins; placements follow elimination order', () => {
+    let s = start(['a', 'b', 'c'], 1);
+    const first = s.holder;
+    s = advance(s, SPEEDS.normal.start + 2000); // first holder is out
+    expect(s.out).toEqual([first]);
+    s = advance(s, POP_MS + COUNTDOWN_MS);
+    const second = s.holder;
+    s = advance(s, SPEEDS.normal.start + 2000);
+    expect(s.phase).toBe('done');
+    const o = P.outcome(s)!;
+    const winner = ['a', 'b', 'c'].find((p) => p !== first && p !== second)!;
+    expect(o.placements).toEqual([[winner], [second], [first]]);
+    expect(o.display[winner]).toMatch(/🏆/);
+  });
+
+  it('a player leaving mid-turn passes the puffer on; the view never contains the answer list', () => {
+    let s = start(['a', 'b', 'c']);
     const h = s.holder;
     s = P.removePlayer(s, h, ctx());
-    expect(s.alive).not.toContain(h);
     expect(s.holder).not.toBe(h);
-    expect(s.phase).toBe('playing');
-    const [p1] = s.alive;
-    s = P.removePlayer(s, p1, ctx());
-    expect(s.phase).toBe('done');
+    expect(s.out).toContain(h);
+    const view = JSON.stringify(P.view(s, 'a', now));
+    const p = promptById(s.promptId);
+    for (const t of ['4', '5', '6']) for (const a of p.answers[t] ?? []) expect(view).not.toContain(`"${a.split('|')[0]}"`);
   });
 
-  it('strict mode rejects answers not in our list', () => {
-    const s = P.init(['a', 'b'], { rounds: 1, strict: true }, ctx());
-    expect(P.action(s, s.holder, { type: 'answer', text: 'qwzx' }, ctx())).toEqual({ error: 'Not in our list (strict mode)' });
+  it('sanitizes options', () => {
+    expect(P.sanitizeOptions({ lives: 99, speed: 'warp' }, 3)).toEqual({ lives: 5, speed: 'normal' });
+    expect(P.sanitizeOptions(null, 3)).toEqual({ lives: 3, speed: 'normal' });
   });
 });

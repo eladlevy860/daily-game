@@ -222,7 +222,7 @@ export class GroupDO extends DurableObject<Env> {
       day: s.day,
       startedAt: s.started_at,
       finishedAt: s.finished_at,
-      view: g.view(this.puzzleFor(s), JSON.parse(s.state)),
+      view: g.view(this.puzzleFor(s), JSON.parse(s.state), { now: this.now() }),
     };
   }
 
@@ -288,7 +288,7 @@ export class GroupDO extends DurableObject<Env> {
       throw new ApiError(410, "That daily puzzle has ended — today's is waiting!");
     const g = this.game(s.game_id);
     const puzzle = this.puzzleFor(s);
-    const out = g.move(puzzle, JSON.parse(s.state), move);
+    const out = g.move(puzzle, JSON.parse(s.state), move, { now: this.now() });
     if ('error' in out) return { ...this.toPlayView(s), error: out.error };
     s.state = JSON.stringify(out.state);
     const done = g.isDone(out.state);
@@ -349,10 +349,28 @@ export class GroupDO extends DurableObject<Env> {
 
   /** Re-rank everyone in a match (daily rankings change as more people finish). */
   private rescoreMatch(matchId: string) {
-    const rows = this.all<{ profile_id: string; qualified: number; sort_key: string }>(
-      'SELECT profile_id, qualified, sort_key FROM results WHERE match_id = ?',
+    const rows = this.all<{ profile_id: string; qualified: number; sort_key: string; elapsed_ms: number; summary: string; game_id: string }>(
+      'SELECT profile_id, qualified, sort_key, elapsed_ms, summary, game_id FROM results WHERE match_id = ?',
       matchId,
     );
+    // games whose scores depend on the others (Rare Answers: shared answers halve, unique ones get a bonus)
+    const g = rows.length ? puzzleGames[rows[0].game_id] : undefined;
+    if (g?.groupAdjust) {
+      const adj = g.groupAdjust(rows.map((r) => ({ profileId: r.profile_id, summary: JSON.parse(r.summary) })));
+      for (const r of rows) {
+        const a = adj[r.profile_id];
+        if (!a) continue;
+        r.sort_key = JSON.stringify([...a.sortKey, Number(r.elapsed_ms)]);
+        this.sql.exec(
+          'UPDATE results SET sort_key = ?, display = ?, summary = ? WHERE match_id = ? AND profile_id = ?',
+          r.sort_key,
+          a.display,
+          JSON.stringify(a.summary),
+          matchId,
+          r.profile_id,
+        );
+      }
+    }
     const ranked = rankAndScore(
       rows.map((r) => ({ id: r.profile_id, qualified: !!r.qualified, sortKey: JSON.parse(r.sort_key) })),
     );
