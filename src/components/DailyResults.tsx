@@ -76,7 +76,7 @@ export function DailyResults({ gameId, refreshKey }: { gameId: string; refreshKe
             </AnimatePresence>
           </div>
           {data.locked && (
-            <p className="mt-2 text-xs text-slate-500">Colours only. Words, times and ranks unlock when you finish.</p>
+            <p className="mt-2 text-xs text-slate-500">Progress only. Answers, times and ranks unlock when you finish.</p>
           )}
         </section>
       )}

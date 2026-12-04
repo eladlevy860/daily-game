@@ -1,0 +1,87 @@
+== car-brand | 🚘 | Name a car brand
+1: toyota, ford, bmw, mercedes|mercedes benz
+2: honda, tesla, audi, volkswagen|vw, ferrari, chevrolet|chevy, nissan
+3: porsche, lamborghini, hyundai, kia, mazda, subaru, jeep, volvo, fiat, lexus
+4: jaguar, land rover|range rover, mini, peugeot, renault, citroen, skoda, seat, dodge, chrysler, cadillac, buick, gmc, mitsubishi, suzuki, bentley, rolls royce, maserati, aston martin, bugatti, alfa romeo
+5: mclaren, lotus, infiniti, acura, genesis, lincoln, ram, opel, vauxhall, dacia, saab, smart, polestar, rivian, lucid, byd, geely, chery, tata, mahindra, lada, pagani, koenigsegg, ds
+6: alpine, abarth, cupra, lancia, morgan, caterham, tvr, noble, ariel, rimac, spyker, hennessey, saleen, shelby, fisker, delorean, pontiac, oldsmobile, plymouth, mercury, saturn, hummer, studebaker, packard, rover, triumph, mg, austin, morris, hillman, trabant, wartburg, moskvitch, zil, gaz, uaz, proton, perodua, holden, scion, datsun, daewoo, ssangyong|kgm, nio, xpeng, li auto, zeekr, hongqi, great wall, haval, wuling, maybach, lynk and co, vinfast, togg
+
+== fast-food | 🍔 | Name a fast food chain
+1: mcdonalds|mcdonald's, burger king, kfc|kentucky fried chicken, subway
+2: wendys, taco bell, pizza hut, dominos, starbucks, chick fil a
+3: five guys, popeyes, dunkin|dunkin donuts, chipotle, papa johns, in n out|in-n-out, sonic, arbys, dairy queen, little caesars
+4: jack in the box, carls jr, hardees, white castle, panda express, shake shack, wingstop, jimmy johns, panera|panera bread, krispy kreme, tim hortons, nandos, greggs, pret|pret a manger, del taco, whataburger, culvers, raising canes, zaxbys, bojangles
+5: firehouse subs, jersey mikes, qdoba, moes, el pollo loco, church's chicken|churchs, long john silvers, captain d's, a and w|a&w, steak n shake, checkers, rallys, krystal, wienerschnitzel, nathans, dennys, ihop, waffle house, cinnabon, auntie annes, baskin robbins, cold stone, jollibee, wimpy, harveys, mary browns, quiznos, blimpie, cookout|cook out, smashburger, freddys, portillos
+6: red rooster, hungry jacks, oporto, guzman y gomez, pollo campero, pollo tropical, mos burger, lotteria, yoshinoya, sukiya, matsuya, coco ichibanya, tenya, freshness burger, telepizza, quick, max burgers, big bite, chicken express, golden chick, hot n now, burgerfi, fatburger, umami burger, lees famous recipe, mrs winners, roy rogers, bob evans, white spot, teriyaki madness, wahoo's, rubio's, taco cabana, taco john's, taco bueno, taco time, cafe rio, cafe yumm, salsaritas, tijuana flats, baja fresh, chuys
+
+== social-app | 📱 | Name an app or website
+1: instagram, facebook, tiktok, youtube, google
+2: whatsapp, twitter|x, snapchat, netflix, spotify, amazon
+3: discord, reddit, pinterest, linkedin, telegram, twitch, gmail, wikipedia, uber, zoom
+4: tinder, airbnb, ebay, paypal, duolingo, waze, google maps, imdb, threads, bereal, tumblr, chatgpt, canva, shazam, venmo, cash app, signal, slack, microsoft teams|teams, dropbox
+5: quora, medium, substack, patreon, kickstarter, etsy, aliexpress, temu, shein, wish, craigslist, yelp, tripadvisor, booking|booking com, expedia, skyscanner, doordash, ubereats|uber eats, deliveroo, grubhub, lyft, bolt, strava, myfitnesspal, headspace, calm, audible, kindle, goodreads, letterboxd, roblox, steam, github, stack overflow, notion, trello, figma, google drive, icloud, outlook, yahoo, bing, duckduckgo, wechat, line, viber, kakaotalk, vk, weibo
+6: myspace, bebo, friendster, orkut, hi5, vine, periscope, google plus, clubhouse, mastodon, bluesky, truth social, gab, parler, cohost, ello, path, yik yak, kik, whisper, foursquare, swarm, gowalla, digg, delicious, stumbleupon, xanga, livejournal, deviantart, flickr, imgur, 9gag, newgrounds, something awful, fark, slashdot, hacker news, lobsters, mixcloud, soundcloud, bandcamp, last fm, deezer, tidal, pandora, napster, limewire, kazaa, bittorrent, vimeo, dailymotion, rumble, odysee, kick, trovo, omegle, chatroulette, ask fm, tellonym, nextdoor, meetup, hinge, bumble, grindr, okcupid, plenty of fish, match, coffee meets bagel, raya, feeld, happn
+
+== olympic-event | 🏅 | Name a Summer or Winter Olympic sport
+1: swimming, athletics|track and field, gymnastics, basketball
+2: football|soccer, tennis, volleyball, boxing, cycling, skiing, ice hockey|hockey
+3: diving, wrestling, judo, fencing, archery, rowing, sailing, figure skating, snowboarding, weightlifting, table tennis, badminton, handball, water polo
+4: equestrian, taekwondo, triathlon, modern pentathlon, canoeing|canoe, kayaking|kayak, shooting, golf, rugby sevens|rugby, beach volleyball, surfing, skateboarding, sport climbing|climbing, bmx, curling, bobsleigh|bobsled, luge, skeleton, biathlon, speed skating, ski jumping
+5: artistic swimming|synchronized swimming, trampoline, rhythmic gymnastics, mountain biking, marathon swimming, breaking|breakdancing, karate, softball, baseball, field hockey, nordic combined, cross country skiing, alpine skiing, freestyle skiing, short track, ice dancing, ski mountaineering, 3x3 basketball
+6: lacrosse, cricket, squash, flag football, tug of war, polo, croquet, jeu de paume, pelota, motorboating, rackets, roque, art competitions, live pigeon shooting, standing long jump, rope climbing, club swinging, plunge for distance, solo synchronized swimming, military patrol, skijoring, bandy, ice stock sport, speed skiing, ballooning, korfball, kabaddi
+
+== language | 🗣️ | Name a language
+1: english, spanish, french, chinese|mandarin
+2: german, italian, japanese, arabic, russian, portuguese, hebrew
+3: korean, hindi, dutch, greek, turkish, swedish, polish, latin
+4: norwegian, danish, finnish, cantonese, vietnamese, thai, indonesian, urdu, bengali|bangla, persian|farsi, swahili, ukrainian, czech, hungarian, romanian, irish|gaelic, welsh, yiddish, punjabi, tagalog|filipino
+5: icelandic, catalan, basque, galician, croatian, serbian, bosnian, slovenian, slovak, bulgarian, macedonian, albanian, lithuanian, latvian, estonian, armenian, georgian, azerbaijani|azeri, kazakh, uzbek, mongolian, tibetan, nepali, sinhala, tamil, telugu, marathi, gujarati, kannada, malayalam, malay, burmese, khmer, lao, amharic, somali, yoruba, igbo, hausa, zulu, xhosa, afrikaans, malagasy, maori, hawaiian, esperanto, sign language, sanskrit, scottish gaelic, cornish, breton, maltese, luxembourgish
+6: faroese, frisian, romansh, sami, sorbian, manx, occitan, sardinian, corsican, ladino, aramaic, coptic, akkadian, sumerian, hittite, old norse, old english, gothic, pali, ge ez, tigrinya, oromo, wolof, fula|fulani, twi, ewe, lingala, kinyarwanda, kirundi, luganda, shona, sesotho, setswana, tsonga, chichewa, quechua, aymara, guarani, nahuatl, mayan|yucatec, cherokee, navajo, inuktitut, ojibwe, cree, lakota, hmong, uyghur, tatar, chechen, bashkir, chuvash, kurdish, pashto, dari, balochi, sindhi, kashmiri, dzongkha, dhivehi, tok pisin, bislama, fijian, samoan, tongan, tahitian, chamorro, klingon, dothraki, elvish|quenya|sindarin, toki pona, volapuk
+
+== currency | 💱 | Name a currency
+1: dollar, euro, pound|pound sterling, yen
+2: peso, rupee, franc, shekel|new israeli shekel, yuan|renminbi, ruble|rouble
+3: bitcoin, won, lira, krona, krone, rand, real, dinar, dirham
+4: baht, ringgit, rupiah, dong, zloty, forint, koruna, leu, lev, hryvnia, riyal, rial, kuna, drachma, mark|deutsche mark, lira italian
+5: guilder, escudo, peseta, schilling, punt, markka, kwacha, naira, cedi, shilling, birr, dalasi, leone, kwanza, metical, pula, loti, lilangeni, ariary, ouguiya, taka, afghani, som, tenge, manat, lari, dram, tugrik, kip, riel, kyat, ngultrum, rufiyaa, pa anga, tala, vatu, kina, colon, cordoba, lempira, quetzal, balboa, sol, boliviano, guarani, bolivar, gourde
+6: ducat, florin, doubloon, sovereign, guinea, crown, farthing, sixpence, groat, denarius, sestertius, aureus, solidus, drachm, obol, talent, thaler, kreuzer, pfennig, heller, kopek, sen, fen, jiao, paisa, centavo, centime, ore, satang, agora, fils, halala, tiyin, tetri, luma, qindarka, stotinka, bani, lipa, haler, grosz, cent, penny, nickel, dime, quarter, ethereum, dogecoin, litecoin, monero, tether, solana, cardano, ripple|xrp
+
+== winter | ❄️ | Name something to do with winter
+1: snow, christmas, snowman, cold
+2: ice, skiing, scarf, gloves, hot chocolate, snowball, sledding|sledging, coat
+3: ice skating, snowflake, hat|beanie, mittens, boots, fireplace, blizzard, icicle, frost, snowboarding, santa, december, january
+4: hibernation, snow angel, igloo, penguin, polar bear, reindeer, frostbite, hypothermia, flu, cold weather, heater, thermals, earmuffs, snowplow|snowplough, salt|grit, snow day, hanukkah, new year, sleet, hail, black ice, ugg boots|uggs, sweater|jumper, blanket, soup
+5: frozen lake, ice fishing, curling, ice hockey, winter olympics, snowmobile, ski lift, apres ski, chalet, avalanche, snowdrift, whiteout, wind chill, solstice, longest night, northern lights, mulled wine, eggnog, gingerbread, candy cane, mistletoe, holly, wreath, advent, february, seasonal depression|sad, chapped lips, dry skin, static, cabin fever, snow tires|winter tyres, scraper|ice scraper, de icer, hot water bottle, electric blanket, wood burner, chimney
+6: yule, yule log, saturnalia, krampus, st lucia, groundhog day, polar plunge, polar vortex, nor easter, lake effect snow, graupel, rime, hoarfrost, permafrost, snow blindness, sundog, diamond dust, frost flowers, ice storm, freezing rain, firn, cornice, crampons, snowshoes, ice axe, balaclava, snood, hand warmer, thermos, sauna, glogg, raclette, fondue, tartiflette, hygge, kalsarikannit, frost fair, ice hotel, ice sculpture, harbin, snow festival, sapporo, iditarod, dog sledding, ice road, snow leopard, arctic fox, ermine|stoat, snowy owl, ptarmigan, musk ox, lynx
+
+== beach | 🏖️ | Name something you'd find at the beach
+1: sand, water|sea|ocean, sun, shells|seashells
+2: towel, umbrella|parasol, sandcastle, waves, sunscreen|suncream, swimsuit|bikini, lifeguard, crab
+3: seagull|gull, bucket, spade|shovel, ice cream, sunglasses, beach ball, flip flops, surfboard, rocks, seaweed, pier, boat
+4: starfish, jellyfish, dolphin, fish, kite, frisbee, volleyball, deck chair|beach chair, sunbed|lounger, hat, cooler|cool box, picnic, sandwich, surfer, dunes, tide, driftwood, pebbles, rock pool, lighthouse
+5: windbreak, beach hut, boardwalk|promenade, jet ski, kayak, paddleboard, snorkel, goggles, flippers, wetsuit, inflatable, lilo|airbed, pedalo, banana boat, donkey, pier arcade, fish and chips, beach bar, cocktail, coconut, palm tree, hammock, sand dollar, sea glass, coral, sandpiper, plover, hermit crab, mussels, barnacles, kelp, foam, sandbar, tidal pool
+6: groyne, breakwater, jetty, cove, lagoon, spit, estuary, tombolo, sea stack, sea arch, cliff, marram grass, sea holly, sea kale, samphire, bladderwrack, mermaids purse, cuttlebone, razor clam, cockle, whelk, limpet, sea anemone, sea urchin, lugworm, sand hopper, ghost crab, horseshoe crab, sea turtle, nesting turtles, rip current, undertow, red flag, lifeguard tower, metal detector, sand sculpture, beach cleanup, bonfire, tiki torch, surf shack, shark net, stinger suit, beach tent, sun shelter, cabana, solar shower, outdoor shower, beach patrol
+
+== camping | 🏕️ | Name something you take camping
+1: tent, sleeping bag, flashlight|torch, food
+2: water, campfire|fire, marshmallows, lighter|matches, map, backpack|rucksack
+3: compass, knife|pocket knife, first aid kit, sleeping mat|sleeping pad, pillow, blanket, stove|camping stove, cooler|cool box, chairs|camping chair, bug spray|insect repellent, sunscreen, rain jacket
+4: lantern, headlamp|head torch, axe|hatchet, rope, tarp, hammock, water bottle, water filter, pots|pans|cookware, kettle, mug, plates, cutlery, swiss army knife|multitool|multi tool, firewood, toilet paper, toothbrush, towel, hiking boots, binoculars
+5: gas canister, tent pegs|tent stakes, mallet, guy ropes, groundsheet|footprint, camp bed, air mattress, pump, solar charger, power bank, radio, playing cards, guitar, books, fishing rod, hot dogs, smores, beans, coffee, tea, wet wipes, hand sanitizer, trowel, bin bags|trash bags, duct tape, zip ties, carabiner, paracord, whistle, emergency blanket|space blanket
+6: bear spray, bear canister, bear bag, water purification tablets, iodine tablets, ferro rod|fire steel, flint and steel, tinder, firestarter, bivvy bag|bivy sack, pop up tent, dome tent, tipi, yurt, sleeping bag liner, inflatable pillow, trekking poles, gaiters, crampons, ice axe, gps, satellite messenger, personal locator beacon, topographic map, waterproof matches, dry bag, stuff sack, camp shower, solar shower, portable toilet, collapsible bucket, washing up bowl, dutch oven, cast iron skillet, percolator, jetboil, spork, dehydrated meals, jerky, trail mix, energy bars, freeze dried food, pemmican, hardtack, bannock, mosquito net, citronella candle, thermarest
+
+== school-subject | 📚 | Name a school subject
+1: math|maths|mathematics, english, science, history
+2: geography, art, music, pe|physical education|gym, biology, chemistry, physics
+3: french, spanish, german, computer science|computing|ict, drama, religious education|re|religion, literature|english literature, economics
+4: business studies|business, psychology, sociology, philosophy, latin, design and technology|dt, home economics, food technology|cooking, health, citizenship, politics|government, media studies, statistics, algebra, geometry, calculus
+5: further maths, accounting, law, astronomy, geology, environmental science, anthropology, classics, ancient greek, art history, photography, film studies, dance, textiles, woodwork|woodshop, metalwork, engineering, electronics, robotics, programming|coding, debate, creative writing, journalism, critical thinking, pshe, social studies, civics, world history, earth science, life science, physical science, trigonometry, sex education|sex ed, driver's education|drivers ed
+6: rhetoric, logic, ethics, theology, archaeology, linguistics, latin american studies, marine biology, zoology, botany, ecology, agriculture, horticulture, forestry, nutrition, kinesiology, child development, sign language, mandarin, japanese, arabic, hebrew, russian, italian, esperanto, shop class, typing, keyboarding, penmanship, handwriting, home room|homeroom, study hall, recess, assembly, orchestra, choir, band, yearbook, model un, speech, home ec, auto shop, graphic design, animation, game design, music technology, sound engineering, travel and tourism, hospitality, leisure and tourism, general studies, critical reasoning, theory of knowledge|tok, extended essay, epq
+
+== emotion | 😊 | Name an emotion or feeling
+1: happy|happiness, sad|sadness, angry|anger, love
+2: fear|scared, excited|excitement, joy, bored|boredom, tired, jealous|jealousy
+3: anxious|anxiety, nervous, surprised|surprise, disgust|disgusted, lonely|loneliness, proud|pride, embarrassed|embarrassment, confused|confusion, hate, stress|stressed, calm
+4: grateful|gratitude, hopeful|hope, guilty|guilt, shame|ashamed, frustrated|frustration, content|contentment, relief|relieved, envy, regret, grief, curious|curiosity, nostalgia|nostalgic, hungry, annoyed, peaceful, worried, shy, overwhelmed, panic
+5: elated, euphoric|euphoria, ecstatic|ecstasy, melancholy, despair, dread, awe, wonder, bliss, serenity, apathy, contempt, resentment, bitterness, indignation, outrage, irritation, smug, sheepish, bashful, giddy, wistful, longing, yearning, homesick, betrayed, rejected, insecure, vulnerable, empathy, sympathy, compassion, affection, adoration, infatuation, lust, desire, determination, inspired, motivated, triumphant, victorious, defeated, hopeless, helpless, numb, ennui
+6: schadenfreude, saudade, hiraeth, sehnsucht, weltschmerz, mono no aware, wabi sabi, hygge, lagom, gezelligheid, sisu, fernweh, wanderlust, torschlusspanik, amae, ikigai, kilig, litost, toska, han, mudita, compersion, frisson, limerence, sonder, anemoia, kenopsia, liberosis, vellichor, ataraxia, eudaimonia, catharsis, malaise, languor, lassitude, petulance, pique, chagrin, umbrage, rancour|rancor, enmity, animosity, trepidation, consternation, perturbation, disquiet, unease, apprehension, ambivalence, exhilaration, jubilation, rapture, reverie, glee, mirth, levity

@@ -11,9 +11,9 @@ free `https://daily-game.<your-subdomain>.workers.dev` URL.
 | Game | Modes | Status |
 |---|---|---|
 | 🟩 Wordle | solo, daily | ✅ Phase 1 |
-| 🐡 Pass the Puffer | live (2–6) | ✅ Phase 2 |
-| 💎 Rare Answers | daily, live | Phase 3 |
-| 🏆 Champion-dle | solo, daily | Phase 3 |
+| 💎 Rare Answers | daily, solo, live (2–6) | ✅ Phase 3 |
+| 🏆 Champion-dle | solo, daily | ✅ Phase 3 |
+| 🐡 Pass the Puffer | live (2–6) | ✅ Phase 2, rebuilt in Phase 3 |
 | Original games | — | Phase 4 |
 
 ---
@@ -126,15 +126,25 @@ or create a different player in each.
 
 ## Adding content
 
-- **Pass the Puffer categories**: `worker/games/puffer/data/categories.json`: add
-  `{ "id", "name", "emoji", "items": ["answer|alias", ...] }`. Items are only a hint ("✓ list" badge);
-  challenges + votes decide.
+- **Rare Answers / Pass the Puffer prompts** (shared bank): edit the text files in `scripts/rare-prompts/`
+  (`== id | emoji | Prompt text`, then lines `1: common, answers` … `6: rarest|alias`), then run
+  `node scripts/build-rare-prompts.ts`. It rejects duplicates and writes
+  `worker/games/rare/data/prompts.json` (server-only). Pass the Puffer uses prompts with 30+ answers.
+  ⚠️ Adding prompts reshuffles *future* daily picks. Games already started keep their prompts, but deploy
+  additions just after midnight (Jerusalem time) so everyone gets the same set that day.
+- **Champions**: `NODE_USE_ENV_PROXY=1 node scripts/build-champions.ts` (drop `NODE_USE_ENV_PROXY` on
+  your own computer). It reads Riot Data Dragon, the League of Legends Wiki (Module:ChampionData) and
+  Riot Universe, then writes `worker/games/champ/data/champions.json`, `shared/games/champ/roster.json`
+  (names + ids only) and `docs/champion-data-report.md` (every disagreement or guess, for review).
+  The same reshuffle warning applies when new champions are added.
 - **Wordle words**: `worker/games/wordle/data/answers.json` (answers, server-only) and
   `shared/games/wordle/guesses.json` (all valid guesses). Regenerate from the open word lists with
   `node scripts/build-wordlists.mjs <enable1.txt> <scowl/final>` (see the script header).
-- More games and content files arrive with phases 2–4. See [CLAUDE.md](./CLAUDE.md) for the architecture.
+- More games arrive in phase 4. See [CLAUDE.md](./CLAUDE.md) for the architecture.
 
 ## Licences
 Code: yours. Word lists: ENABLE (public domain) + SCOWL (permissive, see
 `worker/games/wordle/data/LICENSE-wordlists.txt`). Fonts: Inter and Lilita One (SIL Open Font
 License, self-hosted). Icons: Lucide (ISC). Sounds are synthesised in the browser (no audio files).
+Champion names and icons: Riot Games Data Dragon (League of Legends is a trademark of Riot Games; this
+private fan project isn't endorsed by Riot).

@@ -1,163 +1,190 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Gavel, Send, ThumbsDown, ThumbsUp } from 'lucide-react';
-import { CHALLENGE_WINDOW_MS, VOTE_MS, type PufferView } from '@shared/games/puffer/logic';
+import { Heart, Send } from 'lucide-react';
+import { METER_MAX, type PufferView } from '@shared/games/puffer/logic';
+import { TIER_COLORS, TIER_NAMES, TIER_POINTS } from '@shared/games/rare/logic';
 import { Avatar } from '@/components/Avatar';
 import { sfx } from '@/lib/sound';
+import { useNow } from '@/lib/useNow';
+import { Examples, TierGem } from '../../rare/client/Tier';
 import type { LiveProps } from '../../types';
-
-/** Re-render every `ms` while mounted. */
-function useNow(ms: number, offset: number) {
-  const [now, setNow] = useState(() => Date.now() + offset);
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now() + offset), ms);
-    return () => clearInterval(t);
-  }, [ms, offset]);
-  return now;
-}
 
 export default function PufferLive({ room, me, conn, act }: LiveProps) {
   const g = room.game as PufferView;
-  const now = useNow(100, conn.clockOffset);
+  const now = useNow(50, conn.clockOffset);
   const byId = useMemo(() => Object.fromEntries(room.players.map((p) => [p.id, p])), [room.players]);
-  const name = (id?: string) => (id ? (byId[id]?.name ?? '?') : '?');
+  const name = (id?: string) => (!id ? '?' : id === me ? 'You' : (byId[id]?.name ?? '?'));
 
-  // local estimate of how long this puffer has burned (the fuse length itself is secret)
-  const receivedAt = useRef({ at: Date.now() + conn.clockOffset, burned: g.burned });
-  useEffect(() => {
-    receivedAt.current = { at: room.serverNow, burned: g.burned };
-  }, [room.serverNow, g.burned]);
-  const burned = g.paused || g.phase !== 'playing' ? g.burned : receivedAt.current.burned + (now - receivedAt.current.at);
-  const swell = Math.min(1, burned / 28_000);
-
-  const myTurn = g.phase === 'playing' && g.holder === me && !g.challenge;
+  const playing = g.phase === 'playing';
+  const turnTotal = Math.max(1, g.turnEndsAt - g.turnStartedAt);
+  const turnLeft = playing ? Math.max(0, g.turnEndsAt - now) : turnTotal;
+  const danger = 1 - turnLeft / turnTotal; // 0 → 1 as the fuse burns
+  const myTurn = playing && g.holder === me;
   const iPlay = g.players.includes(me) && !g.left.includes(me);
-  const last = g.answers.length ? g.answers[g.answers.length - 1] : null;
-  const canChallenge = iPlay && !!last && last.by !== me && last.status === 'ok' && !!g.challengeUntil && now < g.challengeUntil && !g.challenge;
-  const iCanVote = !!g.challenge && g.challenge.voters.includes(me) && !g.challenge.voted.includes(me);
 
-  // sounds from events
+  // ---- sounds + splashes from events
   const lastEvent = useRef(g.events.at(-1)?.id ?? 0);
-  const [boomFor, setBoomFor] = useState<string | null>(null);
+  const [splash, setSplash] = useState<{ id: number; text: string; color: string } | null>(null);
   useEffect(() => {
     for (const e of g.events) {
       if (e.id <= lastEvent.current) continue;
-      if (e.type === 'answer') sfx.click();
-      if (e.type === 'challenge') sfx.error();
-      if (e.type === 'rejected') sfx.lose();
-      if (e.type === 'upheld') sfx.join();
-      if (e.type === 'boom') {
-        sfx.boom();
-        setBoomFor(e.who ?? null);
-        setTimeout(() => setBoomFor(null), 2200);
+      if (e.type === 'answer') {
+        const t = e.tier ?? 1;
+        if (t >= 4) sfx.win();
+        else sfx.click();
+        if (t >= 3) setSplash({ id: e.id, text: `${TIER_NAMES[t]}! +${TIER_POINTS[t]}`, color: TIER_COLORS[t] });
       }
-      if (e.type === 'round') sfx.win();
+      if (e.type === 'life') {
+        sfx.join();
+        setSplash({ id: e.id, text: `${name(e.who)} +1 ❤️`, color: '#f43f5e' });
+      }
+      if (e.type === 'pop' || e.type === 'out') sfx.boom();
+      if (e.type === 'end') sfx.win();
     }
     lastEvent.current = g.events.at(-1)?.id ?? lastEvent.current;
-  }, [g.events]);
-
-  // tick-tock that speeds up as the puffer swells (no hint of the real fuse length)
+  }, [g.events]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (g.phase !== 'playing' || g.paused) return;
-    const interval = Math.max(180, 900 - swell * 700);
-    const t = setInterval(() => sfx.tick(), interval);
-    return () => clearInterval(t);
-  }, [g.phase, g.paused, Math.round(swell * 10)]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!splash) return;
+    const t = setTimeout(() => setSplash(null), 1400);
+    return () => clearTimeout(t);
+  }, [splash]);
 
+  // ---- tick-tock that speeds up as the fuse burns down
+  const tickStep = Math.floor(danger * 8);
+  useEffect(() => {
+    if (!playing) return;
+    const t = setInterval(() => sfx.tick(), Math.max(110, 650 - tickStep * 70));
+    return () => clearInterval(t);
+  }, [playing, tickStep]);
+
+  // countdown beeps
+  const cd = g.phase === 'countdown' ? Math.ceil(Math.max(0, g.phaseEndsAt - now) / 1000) : 0;
+  useEffect(() => {
+    if (cd > 0) sfx.key();
+  }, [cd]);
+
+  // ---- input
   const [text, setText] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (myTurn) inputRef.current?.focus();
-  }, [myTurn]);
-  // clear the box once our answer went through
-  const myAnswers = g.answers.filter((a) => a.by === me).length;
-  useEffect(() => setText(''), [myAnswers]);
-
+    if (myTurn) {
+      setText('');
+      inputRef.current?.focus();
+    }
+  }, [myTurn, g.passes]);
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!text.trim()) return;
-    act({ type: 'answer', text });
+    if (text.trim()) act({ type: 'answer', text });
   };
 
-  // seat players around the puffer
+  // ---- seats around the table
   const seats = g.players;
-  const R = 42; // % of container
+  const seatPos = (id: string) => {
+    const i = seats.indexOf(id);
+    const a = (i / seats.length) * Math.PI * 2 - Math.PI / 2;
+    return { x: Math.cos(a), y: Math.sin(a) };
+  };
+  const hp = seatPos(g.holder);
+  const pull = g.phase === 'playing' || g.phase === 'countdown' ? 30 : 0;
+  const lastSaid = g.said.at(-1);
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_16rem]">
-      <section className="card relative overflow-hidden p-4">
-        <div className="flex items-center justify-between text-sm text-slate-400">
+      <section className="card relative overflow-hidden p-3 sm:p-4">
+        <div className="flex items-center justify-between text-xs text-slate-400">
+          <span>Prompt #{g.promptNo}</span>
           <span>
-            Round {g.round}/{g.rounds}
+            {g.passes} passes · fuse {(turnTotal / 1000).toFixed(1)}s
           </span>
-          <span>{g.paused && g.challenge ? '⏸ fuse paused for the vote' : ''}</span>
         </div>
-        <motion.div
-          key={g.category.name}
-          initial={{ y: -10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          className="mt-1 text-center font-display text-3xl sm:text-4xl"
-        >
-          {g.category.emoji} {g.category.name}
+        <motion.div key={g.prompt.id} initial={{ y: -12, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }} className="mt-1 text-center font-display text-3xl sm:text-4xl">
+          {g.prompt.emoji} {g.prompt.text}
         </motion.div>
 
         {/* table */}
-        <div className="relative mx-auto mt-2 aspect-square w-full max-w-[26rem]">
-          {seats.map((id, i) => {
-            const angle = (i / seats.length) * Math.PI * 2 - Math.PI / 2;
-            const x = 50 + R * Math.cos(angle);
-            const y = 50 + R * Math.sin(angle);
+        <div className="relative mx-auto mt-5 aspect-square w-full max-w-[24rem]">
+          {seats.map((id) => {
+            const { x, y } = seatPos(id);
             const out = !g.alive.includes(id);
-            const holding = g.holder === id && g.phase === 'playing';
+            const holding = g.holder === id && (playing || g.phase === 'countdown');
+            const lives = g.lives[id] ?? 0;
             return (
-              <div key={id} className="absolute -translate-x-1/2 -translate-y-1/2 text-center" style={{ left: `${x}%`, top: `${y}%` }}>
-                <motion.div animate={holding ? { scale: [1, 1.12, 1] } : { scale: 1 }} transition={{ repeat: holding ? Infinity : 0, duration: 0.8 }}>
+              <div key={id} className="absolute w-24 -translate-x-1/2 -translate-y-1/2 text-center" style={{ left: `${50 + 40 * x}%`, top: `${50 + 40 * y}%` }}>
+                <motion.div
+                  className="inline-block"
+                  animate={holding ? { scale: [1, 1.1, 1] } : { scale: 1 }}
+                  transition={{ repeat: holding ? Infinity : 0, duration: Math.max(0.25, 0.8 - danger * 0.55) }}
+                >
                   <Avatar profile={byId[id]} size="md" ring={holding} dim={out || !byId[id]?.connected} />
                 </motion.div>
-                <div className={`mt-1 max-w-20 truncate text-xs font-semibold ${holding ? 'text-amber-300' : out ? 'text-slate-500 line-through' : ''}`}>
-                  {id === me ? 'You' : name(id)}
-                </div>
-                {out && <div className="text-xs">💥</div>}
+                <div className={`truncate text-xs font-semibold ${holding ? 'text-amber-300' : out ? 'text-slate-500 line-through' : ''}`}>{name(id)}</div>
+                {out ? (
+                  <div className="text-xs">💀</div>
+                ) : (
+                  <>
+                    <div className="flex justify-center gap-px">
+                      {Array.from({ length: g.maxLives }, (_, i) => (
+                        <Heart key={i} className={`h-3 w-3 ${i < lives ? 'fill-rose-500 text-rose-500' : 'text-white/15'}`} />
+                      ))}
+                    </div>
+                    <div className="mx-auto mt-0.5 h-1 w-14 overflow-hidden rounded-full bg-white/10" title="Rare answers fill this. Full = extra life">
+                      <motion.div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-fuchsia-400" animate={{ width: `${Math.min(100, ((g.meter[id] ?? 0) / METER_MAX) * 100)}%` }} />
+                    </div>
+                  </>
+                )}
               </div>
             );
           })}
 
-          {/* the puffer */}
+          {/* centre: the puffer */}
           <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
             <AnimatePresence mode="wait">
-              {boomFor ? (
-                <motion.div
-                  key="boom"
-                  initial={{ scale: 0.3, opacity: 1 }}
-                  animate={{ scale: [0.3, 2.2, 1.8], opacity: [1, 1, 0.9] }}
-                  exit={{ opacity: 0 }}
-                  className="text-center text-7xl"
-                >
-                  💥
-                  <div className="text-base font-bold text-rose-300">{boomFor === me ? 'You popped!' : `${name(boomFor)} popped!`}</div>
+              {g.phase === 'popped' || (g.phase === 'done' && g.popped) ? (
+                <motion.div key={`boom${g.promptNo}`} initial={{ scale: 0.2 }} animate={{ scale: [0.2, 1.6, 1] }} exit={{ opacity: 0 }} className="w-56 text-center">
+                  <div className="text-7xl">💥</div>
+                  <div className="font-display text-xl text-rose-300">
+                    {g.popped?.eliminated ? `${name(g.popped.who)} ${g.popped.who === me ? 'are' : 'is'} out!` : `${name(g.popped?.who)} lost a life!`}
+                  </div>
                 </motion.div>
-              ) : g.phase === 'intermission' ? (
-                <motion.div key="wait" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center text-slate-300">
-                  <div className="text-5xl">🐡</div>
-                  <div className="text-sm">Next puffer…</div>
+              ) : g.phase === 'countdown' ? (
+                <motion.div key={`cd${g.promptNo}`} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} className="text-center">
+                  <div className="text-6xl">🐡</div>
+                  <motion.div key={cd} initial={{ scale: 1.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-display text-4xl text-amber-300">
+                    {cd || 'Go!'}
+                  </motion.div>
+                  <div className="text-xs text-slate-400">{name(g.holder)} first</div>
+                </motion.div>
+              ) : g.phase === 'done' ? (
+                <motion.div key="done" initial={{ scale: 0.5 }} animate={{ scale: 1 }} className="text-center">
+                  <div className="text-6xl">🏆</div>
+                  <div className="font-display text-xl">{name(g.alive[0])} wins!</div>
                 </motion.div>
               ) : (
+                <motion.div key="puffer" className="relative flex items-center justify-center" animate={{ x: hp.x * pull, y: hp.y * pull }} transition={{ type: 'spring', stiffness: 140, damping: 14 }}>
+                  <FuseRing fraction={turnLeft / turnTotal} />
+                  <motion.span
+                    className="select-none"
+                    style={{ fontSize: `${3.2 + danger * 2.6}rem`, lineHeight: 1, filter: danger > 0.75 ? 'drop-shadow(0 0 12px #f43f5e)' : undefined }}
+                    animate={{ rotate: [-(4 + danger * 14), 4 + danger * 14] }}
+                    transition={{ repeat: Infinity, repeatType: 'mirror', duration: Math.max(0.07, 0.45 - danger * 0.38) }}
+                  >
+                    🐡
+                  </motion.span>
+                  <span className="absolute -bottom-6 font-mono text-sm tabular-nums text-slate-300">{(turnLeft / 1000).toFixed(1)}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <AnimatePresence>
+              {splash && (
                 <motion.div
-                  key="puffer"
-                  className="select-none text-center"
-                  style={{ fontSize: `${4 + swell * 3.5}rem`, lineHeight: 1 }}
-                  animate={{
-                    rotate: [-(3 + swell * 10), 3 + swell * 10],
-                    x: holderOffset(seats, g.holder, swell),
-                    y: holderOffsetY(seats, g.holder, swell),
-                  }}
-                  transition={{
-                    rotate: { repeat: Infinity, repeatType: 'mirror', duration: Math.max(0.08, 0.5 - swell * 0.4) },
-                    x: { type: 'spring', stiffness: 120, damping: 14 },
-                    y: { type: 'spring', stiffness: 120, damping: 14 },
-                  }}
+                  key={splash.id}
+                  initial={{ y: 0, opacity: 0, scale: 0.6 }}
+                  animate={{ y: -70, opacity: 1, scale: 1.1 }}
+                  exit={{ opacity: 0, y: -100 }}
+                  className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap font-display text-2xl"
+                  style={{ color: splash.color, textShadow: `0 0 16px ${splash.color}` }}
                 >
-                  🐡
+                  {splash.text}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -165,129 +192,81 @@ export default function PufferLive({ room, me, conn, act }: LiveProps) {
         </div>
 
         {/* turn / input */}
-        <div className="mx-auto max-w-md">
+        <div className="mx-auto max-w-md space-y-2">
           {myTurn ? (
-            <form onSubmit={submit} className="flex gap-2">
-              <motion.input
+            <form onSubmit={submit} className="flex gap-2" key={conn.lastError?.at}>
+              <input
                 ref={inputRef}
-                key={conn.lastError?.at}
-                animate={conn.lastError ? { x: [0, -8, 8, -5, 5, 0] } : {}}
-                className="input border-amber-400/60"
-                placeholder={`Name ${g.category.name.toLowerCase()}…`}
+                className={`input border-amber-400/70 ${conn.lastError ? 'animate-shake' : ''}`}
+                placeholder={`${g.prompt.text}…`}
                 value={text}
                 maxLength={40}
                 onChange={(e) => setText(e.target.value)}
                 autoComplete="off"
                 autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
               />
-              <button className="btn-primary bg-amber-500 hover:bg-amber-400" disabled={!text.trim()}>
+              <button className="btn-primary bg-amber-500 text-ink-900 hover:bg-amber-400" disabled={!text.trim()}>
                 <Send className="h-5 w-5" />
               </button>
             </form>
           ) : (
             <p className="text-center text-lg text-slate-300">
-              {g.phase !== 'playing'
-                ? ' '
-                : g.challenge
-                  ? 'Vote in progress…'
-                  : iPlay && !g.alive.includes(me)
-                    ? `You're out this round. ${name(g.holder)} has the puffer.`
-                    : `${name(g.holder)} has the puffer…`}
+              {g.phase === 'playing'
+                ? iPlay && !g.alive.includes(me)
+                  ? `You're out. ${name(g.holder)} has the puffer…`
+                  : `${name(g.holder)} has the puffer…`
+                : g.phase === 'countdown'
+                  ? 'Think of rare ones now!'
+                  : ' '}
             </p>
           )}
-        </div>
-
-        {/* last answer + challenge */}
-        <AnimatePresence>
-          {last && g.phase === 'playing' && !g.challenge && (
-            <motion.div
-              key={g.answers.length}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mx-auto mt-3 flex max-w-md items-center gap-2 rounded-xl bg-black/25 p-2"
-            >
-              <Avatar profile={byId[last.by]} size="xs" />
-              <span className={`flex-1 truncate font-semibold ${last.status === 'rejected' ? 'line-through text-slate-500' : ''}`}>
-                {last.text}
-              </span>
-              <span
-                title={last.known ? 'In our list' : 'Not in our list. Challenge it if you doubt it!'}
-                className={`rounded-md px-1.5 text-xs font-bold ${last.known ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}`}
-              >
-                {last.known ? '✓ list' : '? unknown'}
-              </span>
-              {canChallenge && (
-                <button className="btn bg-rose-500 px-3 py-1.5 text-sm text-white hover:bg-rose-400" onClick={() => act({ type: 'challenge' })}>
-                  <Gavel className="h-4 w-4" /> Challenge
-                  <Countdown until={g.challengeUntil!} total={CHALLENGE_WINDOW_MS} now={now} />
-                </button>
-              )}
+          {g.popped && (g.phase === 'popped' || g.phase === 'done') && <Examples examples={g.popped.missed} title="Nobody said" />}
+          {lastSaid && playing && (
+            <motion.div key={g.said.length} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center justify-center gap-2 text-sm text-slate-400">
+              <Avatar profile={byId[lastSaid.by]} size="xs" /> {name(lastSaid.by)}: <b className="text-slate-100">{lastSaid.text}</b>
+              <TierGem tier={lastSaid.tier} size={9} />
             </motion.div>
           )}
-        </AnimatePresence>
-
-        {g.challenge && (
-          <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mx-auto mt-3 max-w-md rounded-2xl bg-rose-500/15 p-4 ring-1 ring-rose-400/40">
-            <div className="text-center">
-              <Gavel className="mx-auto h-6 w-6 text-rose-300" />
-              <div className="mt-1">
-                <b>{name(g.challenge.challenger)}</b> challenges <b>{name(g.challenge.answer.by)}</b>'s answer
-              </div>
-              <div className="my-2 font-display text-2xl">“{g.challenge.answer.text}”</div>
-              <div className="text-xs text-slate-400">
-                {g.challenge.answer.known ? 'It IS in our list.' : "It's not in our list."} Majority decides, a tie keeps it.
-              </div>
-            </div>
-            {iCanVote ? (
-              <div className="mt-3 flex justify-center gap-2">
-                <button className="btn bg-emerald-500 text-white hover:bg-emerald-400" onClick={() => act({ type: 'vote', accept: true })}>
-                  <ThumbsUp className="h-4 w-4" /> Counts
-                </button>
-                <button className="btn bg-rose-500 text-white hover:bg-rose-400" onClick={() => act({ type: 'vote', accept: false })}>
-                  <ThumbsDown className="h-4 w-4" /> Doesn't count
-                </button>
-              </div>
-            ) : (
-              <p className="mt-3 text-center text-sm text-slate-300">
-                Votes: {g.challenge.voted.length}/{g.challenge.voters.length}
-              </p>
-            )}
-            <div className="mt-2">
-              <Countdown until={g.challenge.endsAt} total={VOTE_MS} now={now} bar />
-            </div>
-          </motion.div>
-        )}
+        </div>
       </section>
 
       <aside className="space-y-4">
         <section className="card p-4">
-          <h3 className="mb-2 font-display text-lg">Scores</h3>
+          <h3 className="mb-2 font-display text-lg">Players</h3>
           <ol className="space-y-1.5">
             {[...g.players]
-              .sort((a, b) => (g.totals[b] ?? 0) - (g.totals[a] ?? 0))
+              .sort((a, b) => (g.lives[b] ?? 0) - (g.lives[a] ?? 0) || (g.score[b] ?? 0) - (g.score[a] ?? 0))
               .map((id) => (
                 <li key={id} className="flex items-center gap-2">
-                  <Avatar profile={byId[id]} size="xs" dim={g.left.includes(id)} />
-                  <span className="flex-1 truncate">{name(id)}</span>
-                  <span className="font-display tabular-nums">{g.totals[id] ?? 0}</span>
+                  <Avatar profile={byId[id]} size="xs" dim={!g.alive.includes(id)} />
+                  <span className={`flex-1 truncate ${g.alive.includes(id) ? '' : 'text-slate-500 line-through'}`}>{name(id)}</span>
+                  <span className="text-xs text-rose-300">{'❤️'.repeat(Math.min(g.lives[id] ?? 0, 5))}</span>
+                  <span className="w-10 text-right font-display tabular-nums" title="rarity points">
+                    {g.score[id] ?? 0}
+                  </span>
                 </li>
               ))}
           </ol>
         </section>
         <section className="card p-4">
           <h3 className="mb-2 font-display text-lg">Said so far</h3>
-          {g.answers.length === 0 ? (
+          {g.said.length === 0 ? (
             <p className="text-sm text-slate-500">Nothing yet</p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
-              {g.answers.map((a, i) => (
-                <span
+              {g.said.map((a, i) => (
+                <motion.span
                   key={i}
-                  className={`rounded-lg px-2 py-0.5 text-sm ${a.status === 'rejected' ? 'bg-rose-500/10 text-slate-500 line-through' : 'bg-white/5'}`}
+                  initial={{ scale: 0.6, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  className="inline-flex items-center gap-1 rounded-lg bg-white/5 px-2 py-0.5 text-sm"
                   style={{ borderLeft: `3px solid ${byId[a.by]?.color ?? '#666'}` }}
+                  title={`${name(a.by)} · ${TIER_NAMES[a.tier]}`}
                 >
-                  {a.text}
-                </span>
+                  <TierGem tier={a.tier} size={7} /> {a.text}
+                </motion.span>
               ))}
             </div>
           )}
@@ -297,25 +276,16 @@ export default function PufferLive({ room, me, conn, act }: LiveProps) {
   );
 }
 
-function Countdown({ until, total, now, bar }: { until: number; total: number; now: number; bar?: boolean }) {
-  const left = Math.max(0, until - now);
-  if (bar)
-    return (
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-        <div className="h-full bg-rose-400 transition-[width] duration-100" style={{ width: `${(left / total) * 100}%` }} />
-      </div>
-    );
-  return <span className="tabular-nums opacity-80">{Math.ceil(left / 1000)}</span>;
-}
-
-/** nudge the puffer toward whoever holds it */
-function holderOffset(seats: string[], holder: string, swell: number) {
-  const i = seats.indexOf(holder);
-  if (i < 0) return 0;
-  return Math.cos((i / seats.length) * Math.PI * 2 - Math.PI / 2) * (40 - swell * 15);
-}
-function holderOffsetY(seats: string[], holder: string, swell: number) {
-  const i = seats.indexOf(holder);
-  if (i < 0) return 0;
-  return Math.sin((i / seats.length) * Math.PI * 2 - Math.PI / 2) * (40 - swell * 15);
+/** Circular fuse around the puffer: full at the start of a turn, empty when it pops. */
+function FuseRing({ fraction }: { fraction: number }) {
+  const r = 54;
+  const c = 2 * Math.PI * r;
+  const f = Math.max(0, Math.min(1, fraction));
+  const color = f > 0.5 ? '#fbbf24' : f > 0.25 ? '#fb923c' : '#f43f5e';
+  return (
+    <svg className="absolute -rotate-90" width="132" height="132" viewBox="0 0 132 132">
+      <circle cx="66" cy="66" r={r} fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth="7" />
+      <circle cx="66" cy="66" r={r} fill="none" stroke={color} strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - f)} />
+    </svg>
+  );
 }

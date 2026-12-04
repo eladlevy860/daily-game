@@ -1,0 +1,54 @@
+# Leaner prompts (30-60 answers each)
+== zodiac-chinese | 🐉 | Name an animal of the Chinese zodiac or a Western star sign
+1: leo, aries, scorpio, dragon
+2: taurus, gemini, cancer, virgo, libra, sagittarius, capricorn, aquarius, pisces, rat, tiger
+3: ox, rabbit, snake, horse, goat|sheep|ram, monkey, rooster, dog, pig
+6: ophiuchus
+
+== element | ⚗️ | Name a chemical element
+1: oxygen, hydrogen, gold, carbon
+2: iron, silver, helium, nitrogen, copper, sodium, calcium
+3: lead, aluminium|aluminum, zinc, platinum, uranium, mercury, neon, chlorine, potassium, magnesium, sulfur|sulphur, tin
+4: lithium, fluorine, phosphorus, silicon, nickel, cobalt, titanium, chromium, iodine, argon, plutonium, radium, tungsten, boron
+5: beryllium, manganese, arsenic, bromine, krypton, xenon, radon, barium, cesium|caesium, strontium, palladium, rhodium, iridium, osmium, bismuth, antimony, cadmium, gallium, germanium, selenium, vanadium, zirconium, molybdenum, polonium, francium, americium, einsteinium, thorium, scandium
+6: rubidium, yttrium, niobium, technetium, ruthenium, indium, tellurium, lanthanum, cerium, praseodymium, neodymium, promethium, samarium, europium, gadolinium, terbium, dysprosium, holmium, erbium, thulium, ytterbium, lutetium, hafnium, tantalum, rhenium, thallium, astatine, actinium, protactinium, neptunium, curium, berkelium, californium, fermium, mendelevium, nobelium, lawrencium, rutherfordium, dubnium, seaborgium, bohrium, hassium, meitnerium, darmstadtium, roentgenium, copernicium, nihonium, flerovium, moscovium, livermorium, tennessine, oganesson
+
+== tree | 🌳 | Name a tree
+1: oak, pine, palm|palm tree, apple tree|apple
+2: maple, birch, willow, christmas tree|fir, cherry|cherry tree, redwood
+3: elm, ash, beech, spruce, cedar, sycamore, cypress, eucalyptus, bamboo, olive|olive tree, orange tree, lemon tree, coconut palm, baobab
+4: chestnut, horse chestnut, poplar, aspen, hazel, holly, yew, larch, juniper, magnolia, sequoia, banyan, acacia, mahogany, teak, ebony, walnut, pear tree, plum tree, fig tree, cork oak, weeping willow, rowan, hawthorn, alder, linden|lime tree, monkey puzzle
+5: hemlock, douglas fir, ginkgo, jacaranda, dogwood, hornbeam, elder, blackthorn, buckeye, hickory, pecan, tulip tree, catalpa, mulberry, persimmon, sassafras, bonsai, cottonwood, joshua tree, dragon tree, bottle tree, kapok, rubber tree, cinnamon tree, almond tree, avocado tree, mango tree, date palm, banana tree
+6: bristlecone pine, wollemi pine, dawn redwood, metasequoia, araucaria, kauri, totara, rimu, jarrah, karri, ironbark, boab, mopane, marula, sausage tree, umbrella thorn, frankincense, myrrh, dragon blood tree, sandalwood, rosewood, balsa, lignum vitae, quebracho, ceiba, strangler fig, bodhi tree, neem, tamarind, moringa, jackfruit tree, breadfruit tree, sweetgum, tupelo, black gum, sourwood, pawpaw, osage orange, honey locust, black locust, mimosa, redbud, serviceberry, crabapple, quince, medlar, whitebeam, wych elm, spindle, buckthorn, wayfaring tree, guelder rose
+
+== dinosaur | 🦖 | Name a dinosaur or prehistoric creature
+1: t rex|tyrannosaurus|tyrannosaurus rex, triceratops, velociraptor|raptor
+2: stegosaurus, brontosaurus, pterodactyl, brachiosaurus, diplodocus
+3: spinosaurus, ankylosaurus, mammoth|woolly mammoth, sabre tooth tiger|saber tooth tiger|smilodon, megalodon, iguanodon, allosaurus, parasaurolophus
+4: pachycephalosaurus, dilophosaurus, archaeopteryx, plesiosaurus|plesiosaur, mosasaurus|mosasaur, pteranodon, apatosaurus, gallimimus, compsognathus, carnotaurus, giganotosaurus, styracosaurus, deinonychus, therizinosaurus, ichthyosaur
+5: argentinosaurus, maiasaura, oviraptor, troodon, utahraptor, microraptor, baryonyx, suchomimus, albertosaurus, gorgosaurus, daspletosaurus, edmontosaurus, corythosaurus, hadrosaurus, protoceratops, psittacosaurus, kentrosaurus, euoplocephalus, nodosaurus, coelophysis, herrerasaurus, eoraptor, plateosaurus, dreadnoughtus, titanosaurus, quetzalcoatlus, dimetrodon, dunkleosteus, trilobite, woolly rhino, megatherium|giant sloth, glyptodon, dodo, terror bird
+6: amargasaurus, nigersaurus, sauroposeidon, camarasaurus, mamenchisaurus, shunosaurus, cetiosaurus, megalosaurus, ceratosaurus, cryolophosaurus, majungasaurus, tarbosaurus, alioramus, yutyrannus, guanlong, dilong, sinosauropteryx, caudipteryx, beipiaosaurus, deinocheirus, ornithomimus, struthiomimus, pentaceratops, chasmosaurus, centrosaurus, einiosaurus, pachyrhinosaurus, kosmoceratops, zuniceratops, stygimoloch, dracorex, scelidosaurus, minmi, gastonia, sauropelta, tenontosaurus, leaellynasaura, muttaburrasaurus, ouranosaurus, lambeosaurus, shantungosaurus, tsintaosaurus, anchiornis, halszkaia, elasmosaurus, liopleurodon, kronosaurus, shonisaurus, tylosaurus, rhamphorhynchus, dimorphodon, hatzegopteryx, arsinoitherium, paraceratherium|indricotherium, andrewsarchus, basilosaurus, ambulocetus, entelodon, chalicotherium, deinotherium, gomphothere, mastodon, megaloceros|irish elk, thylacoleo, diprotodon, procoptodon, thylacine, titanoboa, sarcosuchus, deinosuchus, anomalocaris, opabinia, hallucigenia, eurypterid|sea scorpion, meganeura, arthropleura, tiktaalik, ichthyostega
+
+== gemstone | 💎 | Name a gemstone or crystal
+1: diamond, ruby, emerald, sapphire
+2: pearl, amethyst, opal, jade, topaz
+3: quartz, rose quartz, garnet, turquoise, onyx, aquamarine, amber, citrine
+4: peridot, tanzanite, tourmaline, lapis lazuli|lapis, moonstone, obsidian, malachite, jasper, agate, tigers eye|tiger eye, zircon, coral, alexandrite, bloodstone, carnelian
+5: spinel, morganite, kunzite, beryl, chrysoberyl, iolite, labradorite, sunstone, fluorite, hematite, pyrite|fools gold, rhodonite, rhodochrosite, sodalite, chalcedony, chrysocolla, aventurine, smoky quartz, clear quartz, selenite, celestite, azurite, howlite, jet, moissanite, cubic zirconia, larimar
+6: benitoite, painite, grandidierite, taaffeite, poudretteite, red beryl|bixbite, musgravite, jeremejevite, serendibite, demantoid, tsavorite, spessartine, rhodolite, pyrope, almandine, andradite, uvarovite, hiddenite, euclase, phenakite, danburite, sphene|titanite, kyanite, andalusite, sillimanite, cordierite, prehnite, chrysoprase, sardonyx, heliotrope, moldavite, tektite, ammolite, opalite, charoite, sugilite, seraphinite, apatite, amazonite, variscite, smithsonite, vesuvianite|idocrase, axinite, scapolite, dioptase, ruby zoisite, zoisite, unakite, shungite
+
+== mythical-creature | 🐲 | Name a mythical creature
+1: dragon, unicorn, mermaid, vampire
+2: werewolf, fairy, phoenix, zombie, ghost, troll, giant
+3: elf, goblin, centaur, pegasus, minotaur, griffin|gryphon, bigfoot|sasquatch, yeti, loch ness monster|nessie, kraken, medusa, sphinx, hydra, cyclops
+4: ogre, gnome, dwarf, leprechaun, pixie, hobbit, orc, siren, banshee, chimera, basilisk, cerberus, kitsune, genie|djinn|jinn, golem, chupacabra, kelpie
+5: wendigo, manticore, harpy, satyr|faun, nymph, dryad, selkie, valkyrie, wyvern, cockatrice, hippogriff, roc, thunderbird, kappa, tengu, oni, yokai, naga, garuda, qilin|kirin, baku, bunyip, jersey devil, mothman, skinwalker, el cuco|bogeyman, krampus, gremlin, imp, succubus, incubus, poltergeist, wraith, lich, ghoul, mummy, frankenstein|frankensteins monster
+6: jorogumo, nue, tanuki, bakeneko, nekomata, rokurokubi, kasa obake, tsukumogami, umibozu, namahage, bake kujira, jiangshi, nian, pixiu, fenghuang, bai ze, rakshasa, vetala, makara, nandi, jatayu, simurgh, huma, buraq, lamassu, anzu, pazuzu, tiamat, apep, ammit, bennu, sobek, taniwha, patupaiarehe, yowie, drop bear, mokele mbembe, grootslang, tokoloshe, adze, impundulu, anansi, mami wata, encantado, curupira, boitata, saci, la llorona, nahual, alux, cadejo, tikbalang, aswang, manananggal, penanggalan, pontianak, leyak, ghatotkacha, domovoi, rusalka, baba yaga, koschei, leshy, firebird, zmey, vodyanoy, kikimora, strigoi, nachzehrer, alp, tatzelwurm, wolpertinger, jackalope, hodag, fresno nightcrawler, ahool, orang pendek, ningen, cu sith, cait sith, each uisge, nuckelavee, redcap, brownie, boggart, hobgoblin, puca, dullahan, fachan, black shuck, barghest, gytrash, wyrm, lindworm, fafnir, jormungandr, fenrir, sleipnir, ratatoskr, nidhogg, draugr, huldra, nokken, lamia, empusa, typhon, echidna, ladon, scylla, charybdis, cetus, hippocampus, ichthyocentaur, peryton, amphisbaena, catoblepas, bonnacon, yale, tarasque, melusine, vouivre, coquecigrue
+
+== hobby | 🎣 | Name a hobby
+1: reading, gaming|video games, painting, cooking
+2: drawing, fishing, gardening, hiking, singing, dancing, photography
+3: knitting, baking, writing, swimming, cycling, running, camping, playing music|music, yoga, chess, traveling|travel, collecting
+4: sewing, crocheting, pottery, woodworking, scrapbooking, journaling, bird watching|birding, stamp collecting, coin collecting, rock climbing, skateboarding, surfing, skiing, puzzles|jigsaw puzzles, crosswords, sudoku, board games, origami, calligraphy, meditation, podcasting, blogging, vlogging, karaoke, cosplay, astronomy, model building, lego
+5: embroidery, cross stitch, quilting, weaving, macrame, candle making, soap making, jewelry making|jewellery making, beading, leatherwork, metal detecting, geocaching, kite flying, juggling, magic tricks, ventriloquism, stand up comedy, improv, acting|theatre, bonsai, beekeeping, fermenting|home brewing|brewing, wine tasting, mixology, foraging, mushroom hunting, stargazing, plane spotting, trainspotting, genealogy|family history, urban exploring|urbex, parkour, archery, fencing, kayaking, sailing, diving|scuba diving, snorkeling, horse riding, dog training, aquariums|fishkeeping, terrariums, coding|programming, 3d printing, electronics, robotics, drones
+6: whittling, wood carving, wood burning|pyrography, stained glass, glassblowing, blacksmithing, bookbinding, papermaking, letterpress, linocut, screen printing, tie dye, batik, felting, spinning yarn, lacemaking, tatting, rug hooking, needlepoint, amigurumi, diamond painting, paint by numbers, miniature painting|warhammer, tabletop roleplaying|tabletop rpg, larping|larp, historical reenactment, model railways|model trains, ham radio|amateur radio, lock picking|locksport, speedcubing|rubiks cube, competitive eating, rock tumbling, fossil hunting, mudlarking, beachcombing, shell collecting, butterfly collecting, birdhouse building, topiary, ikebana, kokedama, sourdough baking, cheese making, charcuterie, pickling, canning, sausage making, cider making, mead making, kombucha brewing, cocktail making, coffee roasting, tea ceremony, calisthenics, slacklining, unicycling, poi spinning, fire twirling, yo yoing, kendama, cup stacking, card throwing, cardistry, origami tessellation, quilling, decoupage, marbling, gilding, enamelling, lapidary, silversmithing, taxidermy, falconry, pigeon racing, ferret keeping, axe throwing, knife throwing, sword fighting|hema, airsoft, paintball, laser tag, escape rooms, ghost hunting, conlanging, bullet journaling

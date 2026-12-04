@@ -1,0 +1,62 @@
+== ice-cream-flavor | 🍦 | Name an ice cream flavour
+1: chocolate, vanilla, strawberry
+2: mint chocolate chip|mint choc chip|mint, cookies and cream|cookies n cream, cookie dough, salted caramel, caramel
+3: rocky road, coffee, pistachio, neapolitan, rum and raisin|rum raisin, butter pecan, chocolate chip, banana, lemon, coconut
+4: mango, raspberry, cherry, peanut butter, birthday cake, bubblegum, cotton candy|candy floss, toffee, honeycomb, hazelnut, stracciatella, tiramisu, cheesecake, black cherry, blueberry, peach, matcha|green tea, moose tracks, phish food, chunky monkey
+5: dulce de leche, cinnamon, ginger, maple walnut, pecan praline|praline, almond, raspberry ripple, tutti frutti, spumoni, rainbow sherbet, lime, passion fruit, sour cherry, black sesame, taro, ube, red bean, lychee, rose, lavender, honey lavender, earl grey, chai, malt|malted, marshmallow, s mores|smores, brownie, fudge, oreo, white chocolate
+6: kulfi, saffron, cardamom, pandan, durian, jackfruit, avocado, sweet corn, cheese, olive oil, balsamic, basil, gorgonzola, bacon, garlic, wasabi, black licorice|liquorice, horchata, eggnog, pumpkin, gingerbread, candy cane, mince pie, christmas pudding, grape nut, superman, blue moon, cherry garcia, half baked, americone dream, karamel sutra, mango lassi, dragon fruit, prickly pear, soursop, guanabana, lucuma, mamey, sapote, cajeta, tamarind, hibiscus, elderflower, gooseberry, rhubarb, damson
+
+== bread | 🥖 | Name a type of bread
+1: white bread, baguette, sourdough
+2: whole wheat|wholemeal|brown bread, rye, bagel, croissant, pita|pitta, ciabatta, focaccia
+3: naan, tortilla, brioche, multigrain, roll|bread roll, bun, english muffin, challah, cornbread, garlic bread
+4: pumpernickel, soda bread, flatbread, chapati|roti, paratha, crumpet, muffin, crispbread, cracker, pretzel, scone, bap, cob, bloomer, tiger bread|dutch crunch, banana bread, monkey bread, milk bread, potato bread, matzo|matzah
+5: lavash, injera, arepa, pupusa, pane carasau, grissini|breadsticks, fougasse, pain de campagne, pain de mie, ficelle, batard, boule, kaiser roll, hoagie roll, hot dog bun, brioche bun, sandwich loaf, stollen, panettone, pandoro, babka, kulich, hot cross bun, chelsea bun, teacake, barmbrack, farl, stottie, oatcake, bara brith, damper, johnnycake, hush puppy, sopaipilla, bolillo, telera, pan dulce, concha
+6: pain d'epices, pain aux raisins, kouign amann, pogaca, simit, lahmacun, pide, bazlama, yufka, sangak, barbari, taftoon, khachapuri, shotis puri, kulcha, bhatura, puri, appam, dosa, idli, bao|bao bun, mantou, youtiao, shaobing, melonpan, shokupan, anpan, pandesal, roti canai, rewena, kalach, borodinsky, rugbrod, knackebrod|knackebröd, limpa, vortbrod, lefse, flatbrod, eflaa, malooga, kesra, khobz, msemen, harcha, ekmek, chorek, paska, kolach, vanocka, houska, mohnzopf, brezel, zopf, bauernbrot, vollkornbrot, kommissbrot, schwarzbrot
+
+== cookie | 🍪 | Name a type of cookie or biscuit
+1: chocolate chip, oreo, oatmeal raisin|oatmeal
+2: sugar cookie, peanut butter cookie|peanut butter, shortbread, gingerbread|gingerbread man, snickerdoodle, macaron
+3: fortune cookie, digestive, biscotti, macaroon, double chocolate, white chocolate macadamia|macadamia, fig newton|fig roll, animal crackers, wafer
+4: jammie dodger, custard cream, bourbon, hobnob, rich tea, ginger nut|ginger snap|gingersnap, chocolate digestive, jaffa cake, nice biscuit, malted milk, pink wafer, nutter butter, chips ahoy, girl scout cookies, thin mints, samoas, tagalongs, pinwheel, black and white cookie, butter cookie
+5: amaretti, madeleine, florentine, lebkuchen, speculoos|biscoff, stroopwafel, linzer cookie, thumbprint cookie, rugelach, hamantaschen, kourabiedes, polvoron, alfajor, mexican wedding cookie|snowball cookie|russian tea cake, anzac biscuit, tim tam, monte carlo, arnott's, garibaldi, fruit shortcake, party ring, wagon wheel, viennese whirl, langue de chat, palmier, pizzelle, ricciarelli, cantucci
+6: springerle, pfeffernusse, spritz, vanillekipferl, zimtsterne, bethmannchen, krumkake, pepparkakor, kransekake, kipferl, ma'amoul, ghraybeh, barazek, nankhatai, khapse, kue putri salju, nastar, hello panda, koala's march, pocky, yan yan, lotus biscoff, marie biscuit, parle g, bourbon cream, tunnock's tea cake, caramel wafer, abbey crunch, fox's crunch creams, maryland cookies, toffee pops, gingerbread house, empire biscuit, ice gem, iced vovo, scotch finger, kingston, afghan biscuit, louise slice, melting moment, yo yo biscuit, tuile
+
+== nut-seed | 🥜 | Name a nut or seed
+1: peanut, almond, walnut, cashew
+2: pistachio, hazelnut, pecan, coconut, sunflower seeds|sunflower seed, pumpkin seeds|pumpkin seed
+3: macadamia, brazil nut, chestnut, pine nut, sesame seed|sesame, chia seed|chia, flax seed|flaxseed|linseed, acorn
+4: hemp seed, poppy seed, pepita, quinoa, mustard seed, caraway seed, fennel seed, cumin seed, coriander seed, watermelon seed, kola nut, betel nut|areca nut, tiger nut
+5: candlenut, kukui nut, pili nut, baru nut, sacha inchi, marula nut, mongongo, shea nut, ginkgo nut, beech nut, butternut, hickory nut, heartnut, black walnut, english walnut, buckeye, horse chestnut|conker, nutmeg, coffee bean, cacao bean|cocoa bean, vanilla bean, carob, lotus seed, apricot kernel, cherry pit, peach pit, avocado seed, date pit, sorghum, millet, amaranth, buckwheat, teff, wild rice, barley, oats
+
+== mexican-food | 🌮 | Name a Mexican dish or food
+1: taco, burrito, nachos, quesadilla
+2: guacamole, salsa, enchilada, fajitas|fajita, tortilla chips, churros
+3: tamale|tamales, chimichanga, refried beans, tostada, chilli con carne|chili con carne, sour cream, mole, pico de gallo, elote|mexican street corn
+4: carnitas, al pastor|tacos al pastor, barbacoa, birria, pozole, menudo, chilaquiles, huevos rancheros, flautas|taquitos, sopes, gorditas, queso fundido|queso dip|queso, tres leches, flan, horchata, carne asada, ceviche
+5: tlayuda, huarache, pambazo, torta, cemita, molletes, enfrijoladas, entomatadas, chiles rellenos, chiles en nogada, cochinita pibil, tinga, salsa verde, salsa roja, pipian, adobo, arroz rojo|mexican rice, frijoles charros, nopales, esquites, aguachile, coctel de camarones, sopa de tortilla, caldo de res, champurrado, atole, tepache, agua fresca, jamaica, concha, pan de muerto, rosca de reyes, capirotada, arroz con leche, cajeta, buñuelos|bunuelos
+6: escamoles, chapulines, huitlacoche, gusanos de maguey, machaca, discada, cabrito, zacahuil, papadzules, panuchos, salbutes, relleno negro, sopa de lima, mixiote, barbacoa de borrego, consome, tacos de canasta, tacos de suadero, suadero, tacos de lengua, lengua, cabeza, tripas, sesos, chicharron, chamoy, tajin, pulparindo, mazapan de la rosa, glorias, alegrias, cocadas, jamoncillo, marquesitas, raspados, mangonada, tejuino, pozol, tascalate, chileatole, sikil pak, xnipec, recado negro, achiote
+
+== italian-food | 🇮🇹 | Name an Italian dish
+1: pizza, pasta, spaghetti bolognese|bolognese, lasagna|lasagne
+2: risotto, carbonara, tiramisu, ravioli, gelato, garlic bread, bruschetta
+3: gnocchi, pesto, minestrone, calzone, focaccia, panna cotta, cannoli, caprese salad|caprese, meatballs, alfredo|fettuccine alfredo
+4: osso buco, saltimbocca, arancini, carpaccio, prosciutto e melone, vitello tonnato, polenta, gnocchi alla sorrentina, cacio e pepe, amatriciana, arrabbiata, puttanesca, vongole|spaghetti alle vongole, aglio e olio, parmigiana|eggplant parmigiana|melanzane alla parmigiana, chicken parmesan|chicken parmigiana, panzanella, ribollita, affogato, zabaglione, biscotti, panettone
+5: piadina, panzerotti, supplì|suppli, frittata, stromboli, porchetta, bistecca alla fiorentina|florentine steak, cotoletta alla milanese|milanese, cacciatore|pollo alla cacciatora, peperonata, caponata, pasta e fagioli, pasta alla norma, trofie al pesto, orecchiette con cime di rapa, pappardelle al cinghiale, tortellini in brodo, cappelletti, agnolotti, vincisgrassi, bottarga, baccala, fritto misto, cioppino, zeppole, sfogliatella, cassata, semifreddo, granita, amaretti, ricciarelli, panforte, torrone
+6: pizzoccheri, canederli, casoncelli, bigoli in salsa, sarde in saor, risi e bisi, risotto al nero di seppia, cicchetti, tramezzini, bagna cauda, finanziera, tajarin, plin, brasato al barolo, bollito misto, cassoeula, pizza al taglio, pinsa, trapizzino, coda alla vaccinara, carciofi alla giudia, carciofi alla romana, saltimbocca alla romana, abbacchio, gricia, pajata, lampredotto, trippa alla fiorentina, crostini neri, pici cacio e pepe, culurgiones, malloreddus, porceddu, seadas, pane carasau, arrosticini, maccheroni alla chitarra, 'nduja, frittole, pitta, sfincione, panelle, arancine, pane ca meusa, pasta con le sarde, couscous trapanese, cannolo, frutta martorana, pignolata, babà|baba, pastiera, struffoli, graffe, taralli, friselle, ciambotta
+
+== asian-food | 🍜 | Name an Asian dish
+1: sushi, ramen, fried rice, curry
+2: pad thai, dumplings, spring rolls, noodles, pho, dim sum, teriyaki
+3: chow mein, sweet and sour chicken|sweet and sour, kung pao chicken, tempura, miso soup, bibimbap, kimchi, satay, tikka masala|chicken tikka masala, biryani, samosa, naan
+4: peking duck, char siu, bao|bao buns, wonton, hot pot, mapo tofu, laksa, nasi goreng, rendang, banh mi, tom yum, green curry, massaman curry, katsu curry, okonomiyaki, takoyaki, udon, soba, yakitori, gyoza, onigiri, bulgogi, korean fried chicken, tteokbokki, butter chicken, korma, vindaloo, dal|dhal, dosa, pakora|bhaji
+5: xiaolongbao|soup dumplings, char kway teow, hainanese chicken rice|chicken rice, mee goreng, nasi lemak, roti canai, adobo, sinigang, lechon, pancit, lumpia, larb, som tam|papaya salad, khao soi, massaman, bun cha, bun bo hue, banh xeo, goi cuon, japchae, galbi, samgyeopsal, sundubu jjigae, kimchi jjigae, gimbap, sashimi, donburi, katsudon, oyakodon, unagi, shabu shabu, sukiyaki, karaage, natto, chana masala, palak paneer, saag aloo, rogan josh, jalfrezi, idli, vada, chaat, pani puri|golgappa, vada pav, pav bhaji
+6: congee|jook, zongzi, jianbing, roujiamo, biangbiang noodles, dan dan noodles, lanzhou lamian, hairy crab, stinky tofu, oyster omelette, gua bao, beef noodle soup, bak kut teh, chilli crab, fish head curry, laksa lemak, mohinga, tea leaf salad, khao man gai, moo ping, gaeng som, pla ra, nam prik, bo luc lac, cao lau, mi quang, com tam, balut, sisig, kare kare, bicol express, halo halo, kinilaw, tapsilog, nasi padang, gado gado, soto, gudeg, sate lilit, babi guling, ayam penyet, mie ayam, momo, thukpa, dal bhat, kottu roti, hoppers, lamprais, plov, laghman, manti, samsa, khinkali, mantou, sundae, haemul pajeon, naengmyeon, jajangmyeon, jjamppong, dakgalbi, chimaek, budae jjigae, oden, monjayaki, tonkatsu, chawanmushi, kaiseki, nikujaga, hiyashi chuka, tsukemen, champon, taco rice, goya champuru
+
+== snack | 🍿 | Name a snack food
+1: chips|crisps, popcorn, pretzels|pretzel, cookies
+2: crackers, nuts, fruit, chocolate, candy, granola bar|cereal bar, cheese
+3: doritos, pringles, cheetos, trail mix, rice cakes, beef jerky|jerky, yogurt, nachos, peanuts, apple slices, carrot sticks, hummus
+4: goldfish, ritz, cheez its|cheez-its, lays, fritos, tortilla chips, pork rinds|pork scratchings|chicharrones, popcorn chicken, chicken nuggets, mozzarella sticks, onion rings, edamame, seaweed snacks, dried fruit, raisins, banana chips, protein bar, smoothie, string cheese, babybel
+5: wotsits, quavers, monster munch, skips, hula hoops, walkers, frazzles, twiglets, mini cheddars, takis, funyuns, sun chips, bugles, combos, chex mix, gardetto's, pirate's booty, veggie straws, pita chips, bagel chips, crisp breads, oatcakes, kale chips, roasted chickpeas, energy balls, nut butter, celery and peanut butter|ants on a log, dates, figs, olives, pickles, cheese and crackers, sausage roll, scotch egg, pork pie, samosa, spring roll
+6: bhuja, bombay mix, chakli, murukku, khakhra, namkeen, chevda, poppadoms|papadum, prawn crackers, shrimp chips, nori, senbei, onigiri, pocky, choco pie, honey butter chips, jagabee, umaibo, kaki no tane, chicharrón de harina|duros, cacahuates japoneses, mazapan, tostilocos, dorilocos, biltong, droewors, chakalaka, plantain chips, cassava chips, chin chin, puff puff, kelewele, suya, bammy, tamarind balls, halwa

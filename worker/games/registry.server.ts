@@ -2,13 +2,19 @@
 import type { LiveGame, PuzzleGame } from './types';
 import { wordleServer } from './wordle/server';
 import { pufferServer } from './puffer/server';
+import { rareServer } from './rare/server';
+import { rareLive } from './rare/live';
+import { champServer } from './champ/server';
 
 /** solo / daily games */
 export const puzzleGames: Record<string, PuzzleGame> = {
   [wordleServer.meta.id]: wordleServer,
+  [rareServer.meta.id]: rareServer,
+  [champServer.meta.id]: champServer,
 };
 
 /** live room games */
 export const liveGames: Record<string, LiveGame> = {
   [pufferServer.meta.id]: pufferServer,
+  [rareLive.meta.id]: rareLive,
 };

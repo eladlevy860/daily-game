@@ -4,6 +4,8 @@ import { wordleServer } from '../../worker/games/wordle/server';
 import answers from '../../worker/games/wordle/data/answers.json';
 import guesses from '../../shared/games/wordle/guesses.json';
 
+const C = { now: 0 };
+
 describe('wordle feedback', () => {
   it('colours exact, present and absent letters', () => {
     expect(scoreGuess('crane', 'crate')).toEqual(['correct', 'correct', 'correct', 'absent', 'correct']);
@@ -26,15 +28,15 @@ describe('wordle feedback', () => {
   it('server hides the answer until the game is over', () => {
     const p = { answer: 'crate' };
     let s = wordleServer.initState(p);
-    const r1 = wordleServer.move(p, s, { guess: 'adieu' });
+    const r1 = wordleServer.move(p, s, { guess: 'adieu' }, C);
     if ('error' in r1) throw new Error(r1.error);
     s = r1.state;
-    expect(wordleServer.view(p, s).answer).toBeUndefined();
-    expect(JSON.stringify(wordleServer.view(p, s))).not.toContain('crate');
-    expect(wordleServer.move(p, s, { guess: 'zzzzz' })).toEqual({ error: 'Not in word list' });
-    const r2 = wordleServer.move(p, s, { guess: 'crate' });
+    expect(wordleServer.view(p, s, C).answer).toBeUndefined();
+    expect(JSON.stringify(wordleServer.view(p, s, C))).not.toContain('crate');
+    expect(wordleServer.move(p, s, { guess: 'zzzzz' }, C)).toEqual({ error: 'Not in word list' });
+    const r2 = wordleServer.move(p, s, { guess: 'crate' }, C);
     if ('error' in r2) throw new Error(r2.error);
-    const v = wordleServer.view(p, r2.state);
+    const v = wordleServer.view(p, r2.state, C);
     expect(v).toMatchObject({ done: true, solved: true, answer: 'crate' });
     expect(wordleServer.result(p, r2.state)).toMatchObject({ qualified: true, sortKey: [2], display: '2/6' });
   });

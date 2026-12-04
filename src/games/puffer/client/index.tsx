@@ -1,21 +1,19 @@
 import { lazy } from 'react';
 import { pufferMeta } from '@shared/games/puffer/meta';
-import type { PufferOptions } from '@shared/games/puffer/logic';
+import type { PufferOptions, PufferSpeed } from '@shared/games/puffer/logic';
 import type { ClientGame } from '../../types';
 
+const SPEED_LABEL: Record<PufferSpeed, string> = { chill: 'Chill', normal: 'Normal', fast: 'Fast' };
+
 function PufferOptionsForm({ options, onChange, disabled }: { options: PufferOptions; onChange: (o: PufferOptions) => void; disabled: boolean }) {
+  const btn = (on: boolean) => `h-8 min-w-8 rounded-lg px-2 font-bold transition ${on ? 'bg-amber-500 text-ink-900' : 'bg-white/5 hover:bg-white/10'} disabled:opacity-60`;
   return (
     <div className="space-y-3 text-sm">
       <label className="flex items-center justify-between gap-2">
-        <span>Rounds</span>
+        <span>Lives</span>
         <span className="flex gap-1">
           {[1, 2, 3, 4, 5].map((n) => (
-            <button
-              key={n}
-              disabled={disabled}
-              onClick={() => onChange({ ...options, rounds: n })}
-              className={`h-8 w-8 rounded-lg font-bold transition ${options.rounds === n ? 'bg-amber-500 text-ink-900' : 'bg-white/5 hover:bg-white/10'} disabled:opacity-60`}
-            >
+            <button key={n} disabled={disabled} onClick={() => onChange({ ...options, lives: n })} className={btn(options.lives === n)}>
               {n}
             </button>
           ))}
@@ -23,16 +21,16 @@ function PufferOptionsForm({ options, onChange, disabled }: { options: PufferOpt
       </label>
       <label className="flex items-center justify-between gap-2">
         <span>
-          Strict mode
-          <span className="block text-xs text-slate-500">Only answers in our list count</span>
+          Fuse
+          <span className="block text-xs text-slate-500">gets shorter every pass</span>
         </span>
-        <input
-          type="checkbox"
-          className="h-5 w-5 accent-amber-500"
-          disabled={disabled}
-          checked={options.strict}
-          onChange={(e) => onChange({ ...options, strict: e.target.checked })}
-        />
+        <span className="flex gap-1">
+          {(Object.keys(SPEED_LABEL) as PufferSpeed[]).map((s) => (
+            <button key={s} disabled={disabled} onClick={() => onChange({ ...options, speed: s })} className={btn(options.speed === s)}>
+              {SPEED_LABEL[s]}
+            </button>
+          ))}
+        </span>
       </label>
     </div>
   );

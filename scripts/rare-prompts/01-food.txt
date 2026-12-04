@@ -1,0 +1,104 @@
+# Food & drink
+== fruit | 🍓 | Name a fruit
+1: apple, banana, orange
+2: strawberry, grape, watermelon, mango, pineapple, pear, peach
+3: cherry, kiwi|kiwifruit, lemon, blueberry, raspberry, plum, lime, coconut, melon|cantaloupe
+4: apricot, grapefruit, pomegranate, papaya, nectarine, blackberry, tangerine, clementine, mandarin, fig, honeydew, cranberry, avocado
+5: lychee|litchi, passion fruit, dragon fruit|pitaya, guava, persimmon, date, starfruit|carambola, jackfruit, kumquat, durian, mulberry, gooseberry, tomato, olive, plantain, quince, pomelo, elderberry, currant|blackcurrant|redcurrant
+6: rambutan, mangosteen, loquat, feijoa, soursop, cherimoya, tamarind, ackee, salak|snake fruit, longan, jabuticaba, medlar, sloe, breadfruit, yuzu, cloudberry, lingonberry, boysenberry, huckleberry, pawpaw, ugli fruit, physalis|cape gooseberry, miracle fruit, noni, marula, bergamot, citron, prickly pear|sabra, acai, goji berry, kiwano|horned melon, sapodilla, mamey, lucuma, santol, langsat, jujube, buddhas hand, finger lime, tayberry, loganberry, salmonberry, bilberry, rowan berry, sea buckthorn
+
+== vegetable | 🥦 | Name a vegetable
+1: carrot, broccoli, potato
+2: lettuce, cucumber, tomato, onion, spinach, corn, peas|pea
+3: cabbage, cauliflower, celery, pepper|bell pepper|capsicum, zucchini|courgette, eggplant|aubergine, garlic, green beans|green bean|string bean, asparagus, kale, mushroom, sweet potato
+4: beet|beetroot, radish, pumpkin, squash, brussels sprouts|brussels sprout, leek, artichoke, turnip, parsnip, okra, chili|chili pepper|chilli, avocado, butternut squash, yam
+5: bok choy|pak choi, arugula|rocket, endive, chard|swiss chard, collard greens|collards, fennel, kohlrabi, rutabaga|swede, shallot, scallion|spring onion|green onion, watercress, jicama, daikon, edamame, snow peas|snow pea, bean sprouts|bean sprout, radicchio
+6: celeriac, salsify, jerusalem artichoke|sunchoke, cassava|yuca, taro, lotus root, burdock, romanesco, broccolini, chayote, bitter melon|bitter gourd, water chestnut, fiddlehead, samphire, mustard greens, dandelion greens, purslane, tatsoi, mizuna, napa cabbage, gai lan|chinese broccoli, ramps|wild garlic, tomatillo, horseradish, sorrel, cardoon, skirret, oca, yacon, malanga, moringa
+
+== pizza-topping | 🍕 | Name a pizza topping
+1: pepperoni, cheese|mozzarella, mushroom
+2: sausage, ham, pineapple, olive|olives|black olive, onion, pepper|green pepper|bell pepper
+3: bacon, chicken, tomato, jalapeno, spinach, basil, beef|ground beef, salami
+4: anchovy, garlic, artichoke, parmesan, feta, prosciutto, corn, tuna, egg, meatball, red onion, chorizo, barbecue chicken, buffalo chicken
+5: goat cheese, ricotta, gorgonzola, arugula|rocket, sun dried tomato, pesto, roasted pepper, broccoli, eggplant|aubergine, zucchini|courgette, shrimp|prawn, capers, oregano, potato, gouda, cheddar, provolone
+6: truffle, fig, pear, honey, nduja, pancetta, burrata, clams, mussels, smoked salmon, kale, caramelized onion, brussels sprouts, egg yolk, hot honey, pistachio, sweetcorn, kebab, pulled pork, mortadella, speck, taleggio, fontina, asparagus, cauliflower, banana pepper, pepperoncini, calamari, squid, octopus, sardine, lamb, duck, paneer, tofu, walnut, pine nuts, potato chips
+
+== cheese | 🧀 | Name a cheese
+1: cheddar, mozzarella, swiss
+2: parmesan|parmigiano, brie, gouda, feta, american
+3: camembert, blue cheese, cream cheese, provolone, ricotta, goat cheese|chevre, monterey jack|jack, pepper jack, halloumi, cottage cheese
+4: gorgonzola, roquefort, stilton, emmental|emmentaler, gruyere, edam, manchego, colby, havarti, mascarpone, burrata, string cheese, pecorino, paneer
+5: munster|muenster, limburger, jarlsberg, fontina, asiago, taleggio, raclette, comte, red leicester, wensleydale, double gloucester, boursin, queso fresco, labneh, quark, mimolette, grana padano, cotija, oaxaca
+6: epoisses, reblochon, brillat savarin, morbier, tomme, beaufort, cantal, saint agur, cambozola, danish blue, lancashire, cheshire, caerphilly, stinking bishop, vacherin, appenzeller, tilsit, leerdammer, kashkaval, manouri, kefalotyri, graviera, anejo, scamorza, caciocavallo, stracchino, robiola, castelmagno, idiazabal, mahon, tetilla, cabrales, port salut, pont l eveque, chaource, gjetost|brunost, nokkelost, casu marzu, bryndza, oscypek, chhena, ricotta salata, pule
+
+== breakfast | 🥞 | Name a breakfast food
+1: eggs|egg, bacon, cereal, pancakes|pancake
+2: toast, waffles|waffle, oatmeal|porridge, sausage, yogurt|yoghurt, bagel, omelet|omelette
+3: french toast, croissant, muffin, fruit, scrambled eggs, hash browns, granola, smoothie, coffee, orange juice, banana
+4: avocado toast, breakfast burrito, biscuits and gravy|biscuits, english muffin, eggs benedict, crepes|crepe, donut|doughnut, cinnamon roll, grits, fried eggs, ham, porridge oats
+5: shakshuka, huevos rancheros, frittata, quiche, congee, muesli, chia pudding, acai bowl, beans on toast, black pudding, kippers, corned beef hash, danish, scone, crumpet, breakfast sandwich, poached eggs, granola bar
+6: chilaquiles, menemen, full english, kedgeree, natto, tamagoyaki, miso soup, dosa, idli, paratha, poha, upma, laverbread, haggis, ful medames, labneh, halva, borek, khachapuri, kaya toast, roti canai, dim sum, pop tart, scrapple, johnny cake, bubble and squeak, potato pancakes|latkes, blintz, kasha, syrniki, oladyi, migas, arepa, gallo pinto, pain au chocolat, bircher muesli, smoked salmon, lox, cream cheese bagel, eggs florentine
+
+== dessert | 🍰 | Name a dessert
+1: ice cream, cake, cookie|cookies, brownie
+2: pie, cheesecake, chocolate cake, cupcake, pudding, apple pie
+3: tiramisu, donut|doughnut, creme brulee, muffin, sundae, milkshake, jello|jelly, mousse|chocolate mousse, fudge
+4: banana split, pavlova, eclair, macaron, cannoli, baklava, churros|churro, flan, panna cotta, sorbet, gelato, crumble|apple crumble, trifle, carrot cake, key lime pie
+5: profiteroles, souffle, tarte tatin, black forest cake, red velvet cake, lemon tart, pecan pie, pumpkin pie, rice pudding, bread pudding, sticky toffee pudding, cobbler, strudel, mochi, crepes|crepe, frozen yogurt, parfait, meringue, shortcake|strawberry shortcake, angel food cake
+6: baked alaska, eton mess, knafeh|kunafa, gulab jamun, kheer, halva, malva pudding, tres leches, alfajores, brigadeiro, pastel de nata, sachertorte, linzer torte, kaiserschmarrn, clafoutis, mille feuille|napoleon, paris brest, opera cake, madeleine, financier, semifreddo, zabaglione, affogato, cassata, sfogliatella, bingsu, halo halo, dango, taiyaki, bebinca, rasgulla, jalebi, ladoo, basbousa, malabi, rugelach, babka, hamantaschen, lamington, banoffee pie, spotted dick, jam roly poly, syllabub, fool|fruit fool, mud pie, whoopie pie, smores|s mores, bananas foster, cherries jubilee
+
+== drink | 🥤 | Name a drink (any kind)
+1: water, coffee, tea, coke|cola|coca cola
+2: juice|orange juice, milk, beer, wine, soda, lemonade
+3: hot chocolate, smoothie, milkshake, sprite, pepsi, iced tea, apple juice, vodka, whiskey|whisky, energy drink, red bull
+4: margarita, mojito, rum, gin, champagne, cider, latte, cappuccino, espresso, sparkling water, kombucha, fanta, dr pepper, gatorade, tequila, sangria
+5: martini, pina colada, cosmopolitan, bloody mary, old fashioned, negroni, mimosa, sake, eggnog, root beer, ginger ale, bubble tea|boba, matcha, chai, mountain dew, 7up, tonic water, prosecco, brandy, cognac, port, sherry, bourbon, scotch
+6: kvass, mead, ayran, lassi, horchata, mate|yerba mate, sbiten, raki, ouzo, arak, absinthe, grappa, limoncello, soju, baijiu, pisco, cachaca, caipirinha, mezcal, aperol spritz, pimms, kir royale, daiquiri, mai tai, moscow mule, whiskey sour, manhattan, sazerac, irish coffee, cortado, flat white, macchiato, affogato, turkish coffee, sarsaparilla, birch beer, cream soda, irn bru, vimto, tamarind juice, sugarcane juice, coconut water, kefir, buttermilk, amazake, salep, jallab, sahlab, tepache, pulque, chicha, sikhye
+
+== candy | 🍬 | Name a candy or chocolate bar
+1: snickers, kit kat, m and ms|m&ms|mms, skittles
+2: twix, reeses|reeses peanut butter cups, mars|mars bar, milky way, hersheys|hershey bar, gummy bears|gummies
+3: starburst, lollipop, jolly rancher, nerds, sour patch kids, twizzlers, toblerone, kinder|kinder bueno|kinder surprise, bounty, butterfinger, haribo, cotton candy|candy floss, candy corn, licorice
+4: 3 musketeers|three musketeers, almond joy, crunch|nestle crunch, milka, galaxy|dove, dairy milk|cadbury, ferrero rocher, lindt, smarties, rolo, aero, maltesers, peeps, tootsie roll, airheads, laffy taffy, swedish fish, warheads, mentos, tic tac, gobstopper|everlasting gobstopper
+5: payday, baby ruth, heath, whatchamacallit, mounds, york peppermint patty, junior mints, milk duds, whoppers, raisinets, hot tamales, mike and ike, dum dums, pez, ring pop, push pop, fun dip, pop rocks, nerds rope, sour punch, trolli, jelly belly, werthers, hubba bubba, bubblicious, lion bar, picnic, crunchie, double decker, wispa, flake, boost, yorkie, curly wurly, frys turkish delight, twirl, freddo, caramac, wunderbar
+6: zagnut, chick o stick, abba zaba, charleston chew, bit o honey, mary jane, necco wafers, sugar daddy, goo goo cluster, idaho spud, valomilk, clark bar, chunky, oh henry, big hunk, cow tales, chuckles, good and plenty, boston baked beans, lemonheads, atomic fireball, red hots, now and later, zotz, toxic waste, salt water taffy, rock candy, fudge, brittle, nougat, marzipan, halva, turkish delight|lokum, mochi, white rabbit, pocky, hi chew, ramune candy, botan rice candy, kopiko, cadbury creme egg, terrys chocolate orange, after eight, quality street, celebrations, roses, matchmakers, milkybar, munchies, revels, minstrels, buttons, toffee crisp, star bar, snack bar
+
+== sandwich-filling | 🥪 | Name something you put in a sandwich
+1: ham, cheese, turkey, peanut butter
+2: lettuce, tomato, chicken, tuna, bacon, egg, jelly|jam
+3: mayo|mayonnaise, mustard, salami, roast beef, cucumber, avocado, onion, pickles|pickle
+4: ketchup, hummus, egg salad, chicken salad, butter, nutella, pastrami, corned beef, prosciutto, mozzarella, spinach, pesto, sprouts, coleslaw, meatballs
+5: brie, banana, honey, falafel, tofu, smoked salmon, crab, shrimp|prawn, peppers, jalapeno, sauerkraut, chutney, relish, cranberry sauce, apple, marshmallow fluff|fluff, sardines, pulled pork, cream cheese, arugula|rocket, olive tapenade|tapenade
+6: branston pickle, marmite, vegemite, chips|crisps, fish fingers, baked beans, fried egg, liverwurst, pate, mortadella, capicola, soppressata, bresaola, giardiniera, kimchi, tzatziki, baba ganoush, tahini, lox, schnitzel, tempeh, seitan, halloumi, piccalilli, horseradish, aioli, sriracha, chipotle mayo, gherkin, pimento cheese, watercress, radish, pear, fig jam, apple butter, bologna, spam, bratwurst, chorizo, katsu, egg mayo, coronation chicken, cucumber and cream cheese, beetroot, lettuce wrap
+
+== spice | 🌶️ | Name a spice or herb
+1: salt, pepper|black pepper, cinnamon
+2: basil, oregano, paprika, garlic powder|garlic, cumin, parsley, ginger
+3: thyme, rosemary, chili powder|chilli powder|chili flakes, turmeric, nutmeg, cilantro|coriander, mint, dill, curry powder|curry, sage, bay leaf|bay leaves, cayenne
+4: cloves, cardamom, saffron, vanilla, allspice, star anise, fennel seeds|fennel, mustard seed|mustard, sesame|sesame seeds, chives, tarragon, onion powder, marjoram, garam masala
+5: sumac, zaatar|za atar, fenugreek, anise|aniseed, caraway, lemongrass, mace, juniper berries|juniper, celery seed, smoked paprika, white pepper, pink peppercorn, herbes de provence, chinese five spice|five spice, nigella seeds|nigella, ras el hanout, baharat, harissa, dukkah
+6: asafoetida|hing, amchur, ajwain, sichuan pepper|szechuan pepper, grains of paradise, long pepper, galangal, kaffir lime leaves|makrut lime leaves, curry leaves, annatto|achiote, epazote, mahlab, mastic, savory, lovage, borage, chervil, sorrel, hyssop, file powder, berbere, shichimi togarashi, sansho, wasabi, horseradish, licorice root, orris root, kokum, kalonji, panch phoron, chaat masala, cubeb, aleppo pepper, urfa biber, pul biber, tonka bean, angelica, woodruff, shiso|perilla, culantro, vietnamese mint, thai basil
+
+== pasta | 🍝 | Name a type of pasta
+1: spaghetti, macaroni, penne
+2: lasagna|lasagne, fettuccine, ravioli, linguine, rigatoni, tortellini
+3: farfalle|bow tie, fusilli, rotini, angel hair|capellini, ziti, gnocchi, orzo
+4: tagliatelle, pappardelle, conchiglie|shells, orecchiette, cannelloni, manicotti, vermicelli, ditalini, rotelle|wagon wheels, bucatini, gemelli, cavatappi
+5: campanelle, radiatori, paccheri, tortelloni, agnolotti, mafalde|mafaldine, stelline, acini di pepe, cavatelli, trofie, strozzapreti, casarecce, mezze maniche, pastina, anelli, lumache
+6: bigoli, pici, garganelli, maltagliati, cappelletti, corzetti, culurgiones, fregola, lorighittas, malloreddus, passatelli, sedanini, tripoline, trenette, ziti tagliati, ruote, calamarata, scialatielli, spaghettoni, vermicelloni, bavette, candele, fileja, busiate, chitarra|spaghetti alla chitarra, testaroli, sagne, cencioni, mezzelune, sacchetti, fagottini, tortelli, caramelle, gramigna, pipe rigate, quadretti, alfabeto, tubetti
+
+== sauce | 🥫 | Name a sauce or condiment
+1: ketchup, mustard, mayonnaise|mayo
+2: barbecue sauce|bbq sauce, hot sauce, soy sauce, ranch, salsa, gravy
+3: pesto, tomato sauce|marinara, alfredo, sriracha, tabasco, relish, honey mustard, tartar sauce, sweet chili sauce
+4: hollandaise, teriyaki, worcestershire sauce, aioli, tzatziki, guacamole, hummus, buffalo sauce, thousand island, caesar dressing, vinaigrette, chutney, cranberry sauce, mint sauce, horseradish, wasabi, hoisin
+5: bechamel, bearnaise, chimichurri, romesco, harissa, sambal, gochujang, ponzu, oyster sauce, fish sauce, tahini, tkemali, mole, enchilada sauce, piri piri|peri peri, brown sauce|hp sauce, apple sauce, bread sauce, satay sauce|peanut sauce, curry sauce, steak sauce, cocktail sauce, remoulade, salsa verde, pico de gallo
+6: veloute, espagnole, demi glace, beurre blanc, beurre noisette, sauce vierge, gribiche, ravigote, rouille, mornay, soubise, bordelaise, chasseur, puttanesca, amatriciana, arrabbiata, bolognese, carbonara, aji amarillo, zhoug|zhug, toum, muhammara, skordalia, agrodolce, mojo, nam pla, nuoc cham, xo sauce, chili crisp|chili oil, doubanjiang, tonkatsu sauce, kewpie, yuzu kosho, kecap manis, salsa roja, salsa macha, chamoy, tamari, black bean sauce, plum sauce, duck sauce, mint jelly, amba, chermoula, ajvar, branston pickle, piccalilli, fry sauce, comeback sauce, alabama white sauce, mumbo sauce
+
+== soup | 🍲 | Name a soup
+1: tomato soup|tomato, chicken noodle, chicken soup
+2: minestrone, french onion|onion, clam chowder|chowder, miso soup|miso, vegetable soup, mushroom soup|cream of mushroom
+3: pumpkin soup|pumpkin, lentil soup|lentil, pea soup|split pea, gazpacho, ramen, pho, broccoli cheddar, potato leek|leek and potato, butternut squash soup, beef stew, chili
+4: borscht, goulash, gumbo, bisque|lobster bisque, tom yum, wonton soup, hot and sour soup, egg drop soup, matzo ball soup, bouillabaisse, mulligatawny, vichyssoise, chicken tortilla soup|tortilla soup, black bean soup, laksa
+5: tom kha|tom kha gai, avgolemono, ribollita, cock a leekie, cullen skink, scotch broth, shchi, solyanka, harira, menudo, pozole, caldo verde, sopa de lima, callaloo, birds nest soup, oxtail soup, consomme, corn chowder, wedding soup|italian wedding soup, pasta e fagioli, stracciatella, cioppino
+6: okroshka, ukha, rassolnik, kharcho, khash, chorba|shorba, mercimek, tarator, sopa de ajo, fanesca, ajiaco, sancocho, locro, chupe, caldo de pollo, sopa azteca, yayla, dashi, tonjiru, samgyetang, doenjang jjigae, kimchi jjigae, sundubu, yukgaejang, bun bo hue, canh chua, sinigang, tinola, soto ayam, sayur asem, rasam, sambar, dal, mohinga, khao soi, avial, waterzooi, erwtensoep, snert, garbure, pistou, potage, zurek, flaki, rosol, kulajda, gulyas, halaszle, fasolada, magiritsa, kakavia
