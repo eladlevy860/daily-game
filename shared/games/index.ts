@@ -1,0 +1,8 @@
+// Public list of all games (metadata only — safe for the client bundle).
+// Adding a game: add its meta here, plus its server module and client module registries.
+import type { GameMeta } from './types';
+import { wordleMeta } from './wordle/meta';
+
+export const ALL_GAMES: GameMeta[] = [wordleMeta];
+
+export const gameMeta = (id: string): GameMeta | undefined => ALL_GAMES.find((g) => g.id === id);

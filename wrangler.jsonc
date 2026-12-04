@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "daily-game",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Static frontend (free, not counted as Worker requests). SPA fallback for client routes;
+  // /api/* always runs the Worker first.
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "GROUP", "class_name": "GroupDO" },
+      { "name": "ROOM", "class_name": "RoomDO" }
+    ]
+  },
+  // Free plan: Durable Objects MUST be SQLite-backed (new_sqlite_classes).
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GroupDO", "RoomDO"] }],
+  "observability": { "enabled": false }
+  // Secrets (set with `wrangler secret put`, free): PASSCODE, DAILY_SECRET
+}
