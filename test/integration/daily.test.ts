@@ -38,9 +38,14 @@ describe('wordle daily challenge (2 players)', () => {
     expect(JSON.stringify(g1.data)).not.toContain(answer);
     await A('/api/play/wordle/move', { body: { sessionId: start.data.sessionId, move: { guess: answer } } });
 
-    // Bob hasn't finished: results are locked for him
+    // Bob hasn't finished: results are locked for him, but he sees Alice's progress as colours only
     const locked = await B('/api/play/wordle/results');
     expect(locked.data).toMatchObject({ locked: true, finishedCount: 1 });
+    const aliceProgress = locked.data.progress.find((p: any) => p.profileId === alice.id);
+    expect(aliceProgress).toMatchObject({ done: true, progress: { solved: true } });
+    expect(aliceProgress.progress.feedback).toHaveLength(2);
+    expect(JSON.stringify(locked.data)).not.toContain(wrong);
+    expect(JSON.stringify(locked.data)).not.toContain(answer);
 
     // Bob plays in one guess
     const bs = await B('/api/play/wordle/start', { body: { mode: 'daily' } });

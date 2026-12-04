@@ -19,10 +19,12 @@ import {
   type HubSummary,
   type LeaderboardRow,
   type PlayView,
+  type ProgressRow,
   type Profile,
   type ProfileStats,
   type ResultRow,
 } from '../shared/protocol';
+import type { RoomListing } from '../shared/room';
 
 export const GUEST_ID = 'guest';
 
@@ -52,6 +54,10 @@ CREATE TABLE IF NOT EXISTS results (
 CREATE INDEX IF NOT EXISTS results_day ON results(day);
 CREATE INDEX IF NOT EXISTS results_profile ON results(profile_id, game_id);
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS live_rooms (
+  code TEXT PRIMARY KEY, game_id TEXT NOT NULL, phase TEXT NOT NULL, host_id TEXT NOT NULL,
+  players TEXT NOT NULL, updated_at INTEGER NOT NULL
+);
 `;
 
 type Row = Record<string, SqlStorageValue>;
@@ -285,7 +291,15 @@ export class GroupDO extends DurableObject<Env> {
     const out = g.move(puzzle, JSON.parse(s.state), move);
     if ('error' in out) return { ...this.toPlayView(s), error: out.error };
     s.state = JSON.stringify(out.state);
-    if (g.isDone(out.state)) {
+    const done = g.isDone(out.state);
+    if (s.mode === 'daily')
+      this.broadcast({
+        type: 'progress',
+        gameId: s.game_id,
+        day: s.day,
+        row: { profileId: s.profile_id, progress: g.progress(out.state), done, startedAt: s.started_at },
+      });
+    if (done) {
       s.finished_at = this.now();
       this.sql.exec('UPDATE sessions SET state = ?, finished_at = ? WHERE id = ?', s.state, s.finished_at, s.id);
       this.recordPuzzleResult(s, g.result(puzzle, out.state));
@@ -360,14 +374,20 @@ export class GroupDO extends DurableObject<Env> {
     const d = day ?? this.today();
     const matchId = `daily:${gameId}:${d}`;
     const mine = this.one('SELECT 1 FROM results WHERE match_id = ? AND profile_id = ?', matchId, profileId);
-    const playing = this.all<{ profile_id: string }>(
-      "SELECT profile_id FROM sessions WHERE mode = 'daily' AND day = ? AND game_id = ? AND finished_at IS NULL",
+    const sessions = this.all<SessionRow>(
+      "SELECT * FROM sessions WHERE mode = 'daily' AND day = ? AND game_id = ? ORDER BY started_at",
       d,
       gameId,
-    ).map((r) => r.profile_id);
+    );
+    const g = this.game(gameId);
+    const progress: ProgressRow[] = sessions.map((s) => {
+      const st = JSON.parse(s.state);
+      return { profileId: s.profile_id, progress: g.progress(st), done: !!s.finished_at, startedAt: s.started_at };
+    });
+    const playing = sessions.filter((s) => !s.finished_at).map((s) => s.profile_id);
     if (!mine && d === this.today()) {
       const n = this.one<{ n: number }>('SELECT COUNT(*) AS n FROM results WHERE match_id = ?', matchId)!.n;
-      return { locked: true, finishedCount: n, playing };
+      return { locked: true, finishedCount: n, playing, progress };
     }
     const rows: ResultRow[] = this.all('SELECT * FROM results WHERE match_id = ? ORDER BY place IS NULL, place, finished_at', matchId).map(
       (r) => ({
@@ -381,7 +401,7 @@ export class GroupDO extends DurableObject<Env> {
         finishedAt: Number(r.finished_at),
       }),
     );
-    return { locked: false, rows, playing };
+    return { locked: false, rows, playing, progress };
   }
 
   // ---------------------------------------------------------------- live matches (used by RoomDO)
@@ -424,6 +444,36 @@ export class GroupDO extends DurableObject<Env> {
       );
     }
     this.broadcast({ type: 'refresh', reason: 'live-result', gameId: input.gameId });
+  }
+
+  /** RoomDO keeps the hub's list of open rooms up to date (null = closed / empty). */
+  async roomUpdate(code: string, listing: RoomListing | null): Promise<void> {
+    if (listing)
+      this.sql.exec(
+        'INSERT OR REPLACE INTO live_rooms (code, game_id, phase, host_id, players, updated_at) VALUES (?, ?, ?, ?, ?, ?)',
+        code,
+        listing.gameId,
+        listing.phase,
+        listing.hostId,
+        JSON.stringify(listing.players),
+        listing.updatedAt,
+      );
+    else this.sql.exec('DELETE FROM live_rooms WHERE code = ?', code);
+    this.broadcast({ type: 'refresh', reason: 'rooms' });
+  }
+
+  private openRooms(): RoomListing[] {
+    this.sql.exec('DELETE FROM live_rooms WHERE updated_at < ?', this.now() - 3 * 60 * 60 * 1000);
+    return this.all<{ code: string; game_id: string; phase: string; host_id: string; players: string; updated_at: number }>(
+      'SELECT * FROM live_rooms ORDER BY updated_at DESC',
+    ).map((r) => ({
+      code: r.code,
+      gameId: r.game_id,
+      phase: r.phase as RoomListing['phase'],
+      hostId: r.host_id,
+      players: JSON.parse(r.players),
+      updatedAt: r.updated_at,
+    }));
   }
 
   // ---------------------------------------------------------------- leaderboards & stats
@@ -502,6 +552,7 @@ export class GroupDO extends DurableObject<Env> {
       },
       champion: this.championFor(day),
       streaks,
+      rooms: this.openRooms(),
     };
   }
 

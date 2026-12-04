@@ -3,6 +3,8 @@
 import type { Env } from './env';
 import { checkPasscode, issueToken, tokenFrom, verifyToken } from './auth';
 import { addDays, dayKey } from '../shared/day';
+import { ROOM_CODE_ALPHABET, ROOM_CODE_RE } from '../shared/room';
+import { liveGames } from './games/registry.server';
 
 export { GroupDO } from './group-do';
 export { RoomDO } from './room-do';
@@ -51,10 +53,28 @@ export default {
       const profileId = req.headers.get('X-Profile-Id') ?? url.searchParams.get('profile');
 
       if (path === '/api/hub/ws') return g.fetch(req);
-      if (path.startsWith('/api/room/')) {
-        const code = path.split('/')[3]?.toUpperCase() ?? '';
-        if (!/^[A-Z]{4}$/.test(code)) return err(400, 'Bad room code');
-        return env.ROOM.get(env.ROOM.idFromName(code)).fetch(req);
+      if (path === '/api/rooms' && req.method === 'POST') {
+        const { gameId } = await body<{ gameId?: string }>(req);
+        if (!gameId || !liveGames[gameId]) return err(400, 'That game has no live mode');
+        if (!profileId) return err(401, 'Pick who you are first');
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const code = Array.from(
+            crypto.getRandomValues(new Uint8Array(4)),
+            (b) => ROOM_CODE_ALPHABET[b % ROOM_CODE_ALPHABET.length],
+          ).join('');
+          const res = await env.ROOM.get(env.ROOM.idFromName(code)).create(code, gameId, profileId);
+          if (res.ok) return json({ code });
+          if (res.reason !== 'exists') return err(400, res.reason ?? 'Could not create room');
+        }
+        return err(503, 'Could not find a free room code, try again');
+      }
+      const room = /^\/api\/room\/([A-Za-z]{4})(\/ws)?$/.exec(path);
+      if (room) {
+        const code = room[1].toUpperCase();
+        if (!ROOM_CODE_RE.test(code)) return err(400, 'Bad room code');
+        const stub = env.ROOM.get(env.ROOM.idFromName(code));
+        if (room[2]) return stub.fetch(req);
+        return json(await stub.info());
       }
 
       if (path === '/api/profiles' && req.method === 'GET') return json(await g.listProfiles());

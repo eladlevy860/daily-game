@@ -11,7 +11,7 @@ free `https://daily-game.<your-subdomain>.workers.dev` URL.
 | Game | Modes | Status |
 |---|---|---|
 | 🟩 Wordle | solo, daily | ✅ Phase 1 |
-| 🐡 Pass the Puffer | live | Phase 2 |
+| 🐡 Pass the Puffer | live (2–6) | ✅ Phase 2 |
 | 💎 Rare Answers | daily, live | Phase 3 |
 | 🏆 Champion-dle | solo, daily | Phase 3 |
 | Original games | — | Phase 4 |
@@ -126,6 +126,9 @@ or create a different player in each.
 
 ## Adding content
 
+- **Pass the Puffer categories**: `worker/games/puffer/data/categories.json`: add
+  `{ "id", "name", "emoji", "items": ["answer|alias", ...] }`. Items are only a hint ("✓ list" badge);
+  challenges + votes decide.
 - **Wordle words**: `worker/games/wordle/data/answers.json` (answers, server-only) and
   `shared/games/wordle/guesses.json` (all valid guesses). Regenerate from the open word lists with
   `node scripts/build-wordlists.mjs <enable1.txt> <scowl/final>` (see the script header).

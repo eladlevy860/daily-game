@@ -28,4 +28,45 @@ export interface PuzzleGame<P = any, S = any, M = any, V = any> {
   /** Client view. MUST NOT leak the answer unless isDone(state). */
   view(puzzle: P, state: S): V;
   result(puzzle: P, state: S): PuzzleResult;
+  /**
+   * Spoiler-free live progress shown to friends WHILE they play (e.g. Wordle colours without
+   * letters). Must never reveal the answer or anything that helps solve it.
+   */
+  progress(state: S): unknown;
+}
+
+// ------------------------------------------------------------------ live (room) games
+
+export interface LiveCtx {
+  now: number;
+  rng: Rng;
+}
+
+export interface LiveOutcome {
+  /** groups of profile ids, best first (ties share a group) */
+  placements: string[][];
+  /** short label per player, e.g. "14 pts" */
+  display: Record<string, string>;
+  summary?: unknown;
+}
+
+/**
+ * Server half of a live game: a pure, JSON-serialisable state machine hosted by RoomDO.
+ * The room persists state after every call and wakes the engine with a DO alarm at nextWake().
+ */
+export interface LiveGame<S = any, A = any, O = any> {
+  meta: GameMeta;
+  defaultOptions: O;
+  sanitizeOptions(raw: unknown, playerCount: number): O;
+  init(players: string[], options: O, ctx: LiveCtx): S;
+  action(state: S, playerId: string, action: A, ctx: LiveCtx): S | { error: string };
+  /** Called when ctx.now >= nextWake(state). */
+  tick(state: S, ctx: LiveCtx): S;
+  nextWake(state: S): number | null;
+  /** Player left or timed out: remove them from play. */
+  removePlayer(state: S, playerId: string, ctx: LiveCtx): S;
+  /** What one viewer may see (hidden fuse, unrevealed answers... stripped). */
+  view(state: S, viewerId: string, now: number): unknown;
+  /** Non-null once the game is over. */
+  outcome(state: S): LiveOutcome | null;
 }

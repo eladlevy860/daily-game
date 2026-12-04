@@ -6,6 +6,7 @@ import {
   type WordleMove,
   type WordleSummary,
   type WordleView,
+  type WordleProgress,
   type LetterState,
 } from '../../../shared/games/wordle/logic';
 import { dailyIndex, randInt } from '../../../shared/rng';
@@ -44,6 +45,7 @@ export const wordleServer: PuzzleGame<Puzzle, State, WordleMove, WordleView> = {
     const done = this.isDone(s);
     return { guesses: s.guesses, feedback: s.feedback, done, solved: solved(s), ...(done ? { answer: p.answer } : {}) };
   },
+  progress: (s): WordleProgress => ({ feedback: s.feedback, solved: solved(s) }),
   result(_p, s) {
     const ok = solved(s);
     const summary: WordleSummary = { feedback: s.feedback, guesses: s.guesses, solved: ok };

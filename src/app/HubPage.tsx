@@ -1,6 +1,11 @@
+import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Link } from 'wouter';
-import { Calendar, Dumbbell, Flame, Users } from 'lucide-react';
+import { Link, useLocation } from 'wouter';
+import { Calendar, DoorOpen, Dumbbell, Flame, Users } from 'lucide-react';
+import { gameMeta } from '@shared/games';
+import { ROOM_CODE_RE } from '@shared/room';
+import { api } from '@/lib/api';
+import { toast } from '@/components/Toast';
 import { useHub, useProfiles } from '@/lib/hub';
 import { useSession } from '@/lib/store';
 import { Avatar } from '@/components/Avatar';
@@ -103,11 +108,7 @@ export function HubPage() {
                       <Dumbbell className="h-4 w-4" /> Solo
                     </Link>
                   )}
-                  {g.meta.modes.includes('live') && (
-                    <span className="btn-ghost opacity-50" title="Coming in phase 2">
-                      <Users className="h-4 w-4" /> Live room
-                    </span>
-                  )}
+                  {g.meta.modes.includes('live') && client?.Live && <CreateRoomButton gameId={g.meta.id} primary={!g.meta.modes.includes('daily')} />}
                 </div>
               </motion.section>
             );
@@ -116,6 +117,7 @@ export function HubPage() {
       </div>
 
       <aside className="space-y-4">
+        <LiveRooms />
         <section className="card p-4">
           <h2 className="mb-3 font-display text-xl">The group</h2>
           <ul className="space-y-2">
@@ -151,5 +153,85 @@ export function HubPage() {
         <Leaderboard />
       </aside>
     </div>
+  );
+}
+
+function CreateRoomButton({ gameId, primary }: { gameId: string; primary: boolean }) {
+  const [, navigate] = useLocation();
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      className={primary ? 'btn-primary' : 'btn-ghost'}
+      disabled={busy}
+      onClick={async () => {
+        setBusy(true);
+        try {
+          const { code } = await api<{ code: string }>('/rooms', { body: { gameId } });
+          navigate(`/room/${code}`);
+        } catch (e) {
+          toast((e as Error).message, 'error');
+          setBusy(false);
+        }
+      }}
+    >
+      <Users className="h-4 w-4" /> Create live room
+    </button>
+  );
+}
+
+function LiveRooms() {
+  const rooms = useHub((s) => s.summary?.rooms ?? []);
+  const profiles = useProfiles();
+  const [code, setCode] = useState('');
+  const [, navigate] = useLocation();
+  const join = (e: React.FormEvent) => {
+    e.preventDefault();
+    const c = code.trim().toUpperCase();
+    if (!ROOM_CODE_RE.test(c)) return toast('Room codes are 4 letters', 'error');
+    navigate(`/room/${c}`);
+  };
+  return (
+    <section className="card p-4">
+      <h2 className="mb-3 flex items-center gap-2 font-display text-xl">
+        <DoorOpen className="h-5 w-5 text-amber-300" /> Live rooms
+      </h2>
+      {rooms.length > 0 && (
+        <ul className="mb-3 space-y-2">
+          {rooms.map((r) => {
+            const meta = gameMeta(r.gameId);
+            return (
+              <li key={r.code}>
+                <Link href={`/room/${r.code}`} className="flex items-center gap-2 rounded-xl bg-black/20 p-2 hover:bg-white/5">
+                  <span className="text-xl">{meta?.emoji}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-semibold">
+                      {meta?.name} <span className="font-mono text-amber-300">{r.code}</span>
+                    </div>
+                    <div className="text-xs text-slate-400">{r.phase === 'lobby' ? 'in lobby — join!' : r.phase === 'playing' ? 'playing (spectate)' : 'results'}</div>
+                  </div>
+                  <span className="flex -space-x-2">
+                    {r.players.slice(0, 4).map((id) => (
+                      <Avatar key={id} profile={profiles[id]} size="xs" />
+                    ))}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <form onSubmit={join} className="flex gap-2">
+        <input
+          className="input py-2 text-center font-mono uppercase tracking-[0.3em]"
+          placeholder="CODE"
+          maxLength={4}
+          value={code}
+          onChange={(e) => setCode(e.target.value.replace(/[^a-z]/gi, '').toUpperCase())}
+        />
+        <button className="btn-primary" disabled={code.length !== 4}>
+          Join
+        </button>
+      </form>
+    </section>
   );
 }

@@ -10,4 +10,9 @@ export const wordleMeta: GameMeta = {
   minPlayers: 1,
   maxPlayers: 6,
   minutes: 3,
+  rules: [
+    'Guess the 5-letter word in 6 tries.',
+    '🟩 right letter, right spot · 🟨 in the word, wrong spot · ⬛ not in the word.',
+    'Daily: everyone gets the same word. Ranked by fewest guesses, then time.',
+  ],
 };

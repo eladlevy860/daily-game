@@ -40,7 +40,12 @@ Path aliases: `@shared/*` → `shared/*`, `@/*` → `src/*` (client). Worker cod
   game state per play; daily = unique per day/game/profile), `matches`, `results` (place, points, field
   size, display, summary JSON), `meta`. Called from the Worker via **RPC** methods. Also hosts the
   hibernatable **hub socket** (`/api/hub/ws`): presence + `refresh` pushes.
-- **RoomDO** (one per 4-letter room code): live lobby + game engine host (Phase 2).
+- **RoomDO** (one per 4-letter room code, `worker/room-do.ts`): lobby (ready, host options, kick,
+  host migration), hosts any `LiveGame` engine, persists state after every change, ONE alarm for all
+  timers (engine `nextWake`, reconnect grace: lobby 30 s / game 60 s, idle expiry 2 h). Reconnect = same
+  profile re-opens `/api/room/:code/ws` and gets the full state. Late joiners spectate until the next
+  game. On game end it scores placements and calls `GroupDO.recordLiveMatch`; it keeps the hub's open-room
+  list fresh via `GroupDO.roomUpdate`. Protocol types: `shared/room.ts`.
 - Errors thrown in DOs use `ApiError(status, msg)` → message `"409::text"`, decoded by the Worker router.
 - **Auth**: shared passcode → HMAC-signed token (localStorage, `Authorization: Bearer`; `?token=` for
   WebSockets). No cookies. Profile = `X-Profile-Id` header. Keep identity behind `src/lib/store.ts`
@@ -53,6 +58,12 @@ Path aliases: `@shared/*` → `shared/*`, `@/*` → `src/*` (client). Worker cod
 - `PuzzleGame.view()` must not include the answer until `isDone`. Responses before finishing must
   not contain it (there's a test for this).
 - Others' results (`/api/play/:game/results`) are locked until the requester has finished today's daily.
+
+### Live friend progress (user requirement: every game where possible)
+Every game shows friends' progress **live, spoiler-free** while they play: `PuzzleGame.progress(state)`
+returns e.g. Wordle colours without letters; GroupDO pushes it on each move (`{type:'progress'}` on the
+hub socket) and `/results` includes it even while locked. Client renders it with `ClientGame.Progress`.
+Live rooms show the equivalent in their own view. Ranks/times/answers still unlock only when you finish.
 
 ### Daily
 - Day = `dayKey()` in **Asia/Jerusalem**; weeks run **Sunday–Saturday**.
@@ -71,10 +82,14 @@ Champion of the week = top weekly points of the previous Sun–Sat week (tiebrea
    and `logic.ts` (pure types/feedback/scoring, no answers). Add the meta to `shared/games/index.ts`.
 2. `worker/games/<id>/server.ts` implementing `PuzzleGame` (`worker/games/types.ts`):
    `generateDaily({secret, day})`, `generateSolo(rng)`, `initState`, `move`, `isDone`, `view`, `result`
-   (`sortKey` lower-is-better; elapsed time is appended automatically). Live games also implement the
-   live engine (Phase 2). Register in `worker/games/registry.server.ts`.
+   (`sortKey` lower-is-better; elapsed time is appended automatically) and `progress` (spoiler-free).
+   Live games implement `LiveGame` instead/as well: a pure reducer `init / action / tick / nextWake /
+   removePlayer / view(state, viewer, now) / outcome`. Never put secrets (e.g. the puffer fuse) in `view`.
+   Register in `worker/games/registry.server.ts` (`puzzleGames` / `liveGames`).
 3. `src/games/<id>/client/index.ts` exporting a `ClientGame` (`meta`, lazy `Play`, `Summary` for
-   side-by-side reveals). Register in `src/games/registry.client.ts`.
+   side-by-side reveals, `Progress`, lazy `Live` + `LobbyOptions` for live games). Register in
+   `src/games/registry.client.ts`. Lobby/results screens are generic (`src/app/RoomPage.tsx`).
+   Typed answers: use `shared/fuzzy.ts` (`buildIndex`/`findAnswer`/`sameAnswer`; data uses `"a|alias"`).
 4. Content in `worker/games/<id>/data/*.json` so more can be added without code changes.
 5. Tests: determinism + scoring + "no answer leak" for the new game.
 
@@ -87,4 +102,87 @@ Champion of the week = top weekly points of the previous Sun–Sat week (tiebrea
 
 ## Commands
 `npm run dev` · `npm test` · `npm run typecheck` · `npm run build` · `npm run deploy` (local deploy)
-CI: `.github/workflows/deploy.yml` tests on PRs, deploys on push to `main` (needs repo secrets, see README).
+CI: `.github/workflows/deploy.yml` runs typecheck + tests on PRs and pushes; its deploy job is **skipped**
+until `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` GitHub secrets exist (they don't yet).
+
+---
+
+## 📍 Project status (updated end of Phase 2)
+
+**Live:** https://daily-game.elad860.workers.dev (Cloudflare account subdomain `elad860`, Worker
+`daily-game`, Free plan). Worker secrets `PASSCODE` and `DAILY_SECRET` are set on Cloudflare. The user
+knows the passcode. **Never write the passcode, the daily secret or any API token into this (public) repo.**
+**Do not change `DAILY_SECRET`**: that would change today's answers and log everyone out.
+
+**Git:** work happens on `claude/upbeat-babbage-1qs42j`. Phase 1 was merged to `main` (PR #1).
+Phase 2 + live progress are pushed to the branch but **not merged to `main`**; ask the user before merging.
+
+**How deploys are done (from a Claude Code cloud session):**
+- The session must run in the personal cloud environment **"daily-game"**. It allows `api.cloudflare.com`
+  and `daily-game.elad860.workers.dev`; the Default environment blocks them.
+- The Cloudflare API token is NOT stored anywhere durable. In a new session, ask the user for it with the
+  secure credential form (`request_credential` for host `api.cloudflare.com`). Don't ask them to paste it
+  in chat. Account ID: `6443d7ee67e6dae95386953e7e3e40fc` (not secret).
+- Deploy: `npx vite build && npx wrangler deploy` with `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,
+  `WRANGLER_SEND_METRICS=false` in the env. Then smoke-test the live URL **without creating profiles or
+  rooms** (real friends use it): `POST /api/login` with a wrong passcode → 401, page loads → 200.
+- This sandbox can't set GitHub Actions secrets (proxy blocks those API paths). Only the user can add them.
+
+### Done
+- [x] **Phase 1**: scaffold, passcode + profile picker (6 + guest), hub home, GroupDO, Wordle solo +
+  daily (spoiler-free side-by-side results), scoring, leaderboards (day/week/month), streaks, champion of
+  the week, profile stats, sounds + mute, share text, README deploy guide, CI workflow.
+- [x] **Live friend progress** (user request): Wordle colours/tries of friends, live, while playing.
+- [x] **Phase 2**: RoomDO (lobby, ready, host options/kick/migration, reconnect, spectators, alarms,
+  results → leaderboard, open rooms on hub), Pass the Puffer (40 categories), `shared/fuzzy.ts`.
+  Tests: 35 passing (unit + workerd integration incl. 3-player disconnect/reconnect).
+
+### Next: Phase 3 (do these, in order)
+1. **Rare Answers** (`rare`), modes **daily + live**, 2–6 players (solo/daily playable alone):
+   - 7 prompts/day (`dailyPicks(n, 7, secret, 'rare', day)`), **25 s each**, server-timed: the server
+     records when each prompt was served; late answers don't count.
+   - Data `worker/games/rare/data/prompts.json`: `{ id, prompt, answers: { "<tier 1-6>": ["answer|alias", ...] } }`.
+     Tier 1 = most common (few points), tier 6 = rarest (most points). ~150 prompts to start; check every
+     answer is valid. Unknown/invalid answer = 0. Match with `findAnswer` (fuzzy, aliases, plurals).
+   - Suggested points: tier t → `[0, 10, 20, 35, 55, 80, 120][t]`. **Group twist:** if ≥1 other player gave
+     the same canonical answer, ×0.5; if nobody else did (and ≥2 players have answered), +25% "unique" bonus.
+     In daily mode scores update as others finish (re-rank like Wordle).
+   - Reveal: live = after each prompt (everyone's answers + tiers); daily = after you finish.
+   - **Live progress** (required): daily → friends see "prompt 4/7, 120 pts so far" without the answers;
+     live → show who has locked in an answer for the current prompt.
+   - Live room version = a `LiveGame` engine (prompt timer via `nextWake`).
+   - Design the prompt matching so Phase 4's **Mind Meld** can reuse the same prompts and `findAnswer`.
+2. **Champion-dle** (`champ`), modes **solo + daily**:
+   - Guess today's LoL champion. Attributes: gender, positions (multi), species (multi), resource, range
+     type, regions (multi), release year (↑/↓). Green = exact, partial (orange) = some overlap, red = none.
+   - Data `worker/games/champ/data/champions.json` built by `scripts/build-champions.*`. Use Riot Data
+     Dragon (`ddragon.leagueoflegends.com`: versions, champion names/ids/icons, `partype`=resource,
+     attack range → melee/ranged) and cross-check other attributes (release date, positions, regions,
+     species, gender) against the League of Legends Wiki (Module:ChampionData) / Riot Universe.
+     **Verify, don't guess.** Write disagreements to a report for the user. Those hosts need adding to the
+     "daily-game" environment (`update_environment`, user approves).
+   - The champion list for guessing (names + icons) can be public; today's answer must stay server-side.
+     Icons from DDragon go through `externalUrl()`.
+   - Ranked by fewest guesses, then time. Live progress: friends see each guess as a row of
+     green/orange/red squares (no champion names) + guess count.
+3. Hub cards, client registries, tests (determinism, scoring with 2 & 6 players, no answer leak,
+   progress has no answers), docs, commit, deploy, then give the user a "what to test" list.
+
+### Phase 4 (after Phase 3): original games, **waiting for the user to pick ≥3** of:
+Mind Meld (daily+live; 1 pt per friend matching your answer; reuses Rare Answers prompts), Order Up
+(daily; sort 6 items, 3 submits with Wordle-style slot feedback), Dial In (live 3–6; spectrum clue game,
+own name/art), Guesstimate (daily+live; numeric questions, log-scale closeness), Odd One Out (live 3–6;
+secret word + one impostor, clues then vote).
+
+### Gotchas learned so far
+- npm: keep `.npmrc` `legacy-peer-deps=true` (otherwise `npm i` crashes with `edgesOut`).
+- Tests use `@cloudflare/vitest-plugin` (the old `vitest-pool-workers` is deprecated). Test env typing:
+  `test/env.d.ts`. To poke DO internals in tests: `(runInDurableObject as any)(stub, (inst: any) => ...)`
+  then `runDurableObjectAlarm(stub)`.
+- Tailwind v4: custom classes must be `@utility name { ... }` in `src/index.css` (not `.name {}`).
+- Errors thrown inside DO RPC lose custom fields → `ApiError` encodes `"status::message"`.
+- `wrangler deploy` after `vite build` uses the redirected config in `dist/daily_game/wrangler.json`.
+- Local e2e: `npm run dev` (port 5173, passcode `letmein` from `.dev.vars`), wipe local data with
+  `rm -rf .wrangler/state`. Playwright is preinstalled; in ESM scripts load it with
+  `createRequire(import.meta.url)('playwright')`. Use several browser contexts = several players.
+- Adding a DO class later needs a new migration tag (`v2`, `new_sqlite_classes`); never edit `v1`.
