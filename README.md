@@ -14,7 +14,10 @@ free `https://daily-game.<your-subdomain>.workers.dev` URL.
 | 💎 Rare Answers | daily, solo, live (2–6) | ✅ Phase 3 |
 | 🏆 Champion-dle | solo, daily | ✅ Phase 3 |
 | 🐡 Pass the Puffer | live (2–6) | ✅ Phase 2, rebuilt in Phase 3 |
-| Original games | — | Phase 4 |
+| 🧠 Mind Meld | daily, live (2–6) | ✅ Phase 4 |
+| 📏 Guesstimate | daily, solo, live (1–6) | ✅ Phase 4 |
+| 🕵️ Odd One Out | live (3–6) | ✅ Phase 4 |
+| 📻 Dial In | live (2–6) | ✅ Phase 4 |
 
 ---
 
@@ -140,7 +143,14 @@ or create a different player in each.
 - **Wordle words**: `worker/games/wordle/data/answers.json` (answers, server-only) and
   `shared/games/wordle/guesses.json` (all valid guesses). Regenerate from the open word lists with
   `node scripts/build-wordlists.mjs <enable1.txt> <scowl/final>` (see the script header).
-- More games arrive in phase 4. See [CLAUDE.md](./CLAUDE.md) for the architecture.
+- **Mind Meld** uses the Rare Answers prompt bank (its daily never repeats that day's Rare Answers prompts).
+- **Guesstimate questions**: `scripts/guess-questions.txt` (`emoji | question | answer | unit`, positive
+  numbers only), then `node scripts/build-guess-questions.ts` → `worker/games/guess/data/questions.json`.
+  Same reshuffle warning as the prompts.
+- **Odd One Out grids**: `scripts/odd-words.txt` (`emoji | Category | 16 comma-separated words`), then
+  `node scripts/build-odd-words.ts` → `worker/games/odd/data/words.json`.
+- **Dial In scales**: edit `worker/games/dial/data/spectrums.json` (`{"left": "Cold", "right": "Hot"}`).
+- See [CLAUDE.md](./CLAUDE.md) for the architecture.
 
 ## Licences
 Code: yours. Word lists: ENABLE (public domain) + SCOWL (permissive, see

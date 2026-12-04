@@ -107,15 +107,16 @@ until `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` GitHub secrets exist (the
 
 ---
 
-## 📍 Project status (updated end of Phase 3)
+## 📍 Project status (updated end of Phase 4 build, not yet merged/deployed)
 
 **Live:** https://daily-game.elad860.workers.dev (Cloudflare account subdomain `elad860`, Worker
 `daily-game`, Free plan). Worker secrets `PASSCODE` and `DAILY_SECRET` are set on Cloudflare. The user
 knows the passcode. **Never write the passcode, the daily secret or any API token into this (public) repo.**
 **Do not change `DAILY_SECRET`**: that would change today's answers and log everyone out.
 
-**Git:** Phases 1–3 are merged to `main` (PR #1, #2, #3). Start each new phase on a fresh branch from
-`main`; ask the user before merging. Last deploy: end of Phase 3 (all Phase 3 games are live).
+**Git:** Phases 1–3 are merged to `main` (PR #1, #2, #3). Phase 4 is on branch
+`claude/vibrant-goodall-2tig64` (pushed, not merged). Start each new phase on a fresh branch from
+`main`; ask the user before merging. Last deploy: end of Phase 3 (Phase 4 games are NOT live yet).
 
 **How deploys are done (from a Claude Code cloud session):**
 - The session must run in the personal cloud environment **"daily-game"**. It allows `api.cloudflare.com`,
@@ -167,19 +168,35 @@ knows the passcode. **Never write the passcode, the daily secret or any API toke
   - `PuzzleGame.move/view` now get `ctx: { now }` (server time for timed games).
   - Tests: 53 passing (unit + workerd integration).
 
-### Open feedback from Phase 3 (ask the user at the start of the next chat)
-- Did they play-test the deployed Phase 3 games? (Rare Answers daily + live, Champion-dle, new puffer.)
-  The user asked for the puffer rebuild because v1 "did not feel good": check how v2 feels.
-- `docs/champion-data-report.md` (60 notes) awaits their review. Open judgment call: Kindred is "Female"
-  (first wiki pronoun); they may want "Other". Fixes go in the builder, then rebuild; ship just after
-  midnight Jerusalem time (reshuffle caveat below).
+- [x] **Phase 4** (built + tested on the branch; awaiting the user's OK to merge + deploy). The user
+  picked Mind Meld, Guesstimate and "Dial In / Odd One Out" (built both):
+  - **Mind Meld** (`meld`: daily, live). Rare Answers prompts; any non-empty answer counts (list answers
+    are canonicalised, others fuzzy-matched via `meldMatch`/`meldGroups` in `shared/games/meld/logic.ts`).
+    1 pt per friend with the same answer; daily is untimed (5 prompts, `meldDailyIds` never overlaps
+    today's Rare Answers prompts) and re-scored through `groupAdjust`.
+  - **Guesstimate** (`guess`: daily, solo, live). Bank `scripts/guess-questions.txt` →
+    `node scripts/build-guess-questions.ts` → `worker/games/guess/data/questions.json` (149 questions).
+    `points = round(100·(1 − min(1, |log10(g/a)|))²)`; `parseGuess` accepts 2.5k / 3 million / 4e19 /
+    a trailing unit. Daily = 5 questions × 30 s, server-timed like Rare Answers; each answer is revealed
+    once that question is guessed (never before).
+  - **Odd One Out** (`odd`: live 3–6). Grids `scripts/odd-words.txt` → `node scripts/build-odd-words.ts`
+    (38 × 16 words). intro → clues in turn (1–2 laps) → vote (ties = escape) → odd one out's steal guess
+    → reveal. Points in `ODD_POINTS`. Clues revealing the word are refused for the crew only.
+  - **Dial In** (`dial`: live 2–6). 80 scales in `worker/games/dial/data/spectrums.json`; Tuner sees the
+    target 2..98, bands 3/8/14/20 → 4/3/2/1, Tuner scores the guessers' average. SVG dial in
+    `src/games/dial/client/Dial.tsx`.
+  - Live rooms now avoid ALL dailies' content: `worker/games/daily-avoid.ts` (`LiveCtx.avoid`).
+  - Shared helpers: `worker/games/placements.ts`, `src/lib/usePuzzle.ts`, `src/components/Choice.tsx`.
+  - Tests: 107 passing. Browser play-tested locally with 3 players (all 4 games).
+
+### Open feedback (ask the user at the start of the next chat)
+- Phase 4: merge + deploy? Then play-test feedback on the four new games.
+- Phase 3 games: the user hadn't play-tested them yet (puffer v2 feel especially).
+- Kindred stays "Female" (user's decision). `docs/champion-data-report.md` still awaits their review.
 - Rare Answers has 102 prompts (spec: ~150). More can be added via `scripts/rare-prompts/*.txt`.
 
-### Next: Phase 4, original games. **Waiting for the user to pick ≥3** of:
-Mind Meld (daily+live; 1 pt per friend matching your answer; reuses Rare Answers prompts), Order Up
-(daily; sort 6 items, 3 submits with Wordle-style slot feedback), Dial In (live 3–6; spectrum clue game,
-own name/art), Guesstimate (daily+live; numeric questions, log-scale closeness), Odd One Out (live 3–6;
-secret word + one impostor, clues then vote).
+### Not built (Phase 4 option the user didn't pick)
+Order Up (daily; sort 6 items, 3 submits with Wordle-style slot feedback).
 
 ### Gotchas learned so far
 - npm: keep `.npmrc` `legacy-peer-deps=true` (otherwise `npm i` crashes with `edgesOut`).
