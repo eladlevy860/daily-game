@@ -315,7 +315,7 @@ function Reveal({ round, byId, name }: { round: OddRound; byId: Record<string, R
             </div>
             {votesFor(p).length > 0 && (
               <div className="mt-1 flex items-center gap-1 text-xs text-slate-500">
-                votes:
+                voted by:
                 {votesFor(p).map((v) => (
                   <Avatar key={v} profile={byId[v]} size="xs" />
                 ))}

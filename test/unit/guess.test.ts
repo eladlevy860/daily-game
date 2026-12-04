@@ -142,6 +142,14 @@ describe('Guesstimate live engine', () => {
     expect((L.view(s, 'c', now) as any).last.answer).toBe(ans);
   });
 
+  it('nobody is crowned when every guess scores 0', () => {
+    let s = L.init(['a', 'b'], { questions: 3, seconds: 30 }, ctx());
+    const ans = questionById(s.questionIds[0]).a;
+    s = ok(L.action(s, 'a', { type: 'answer', text: String(ans * 50) }, ctx()));
+    s = ok(L.action(s, 'b', { type: 'answer', text: String(ans * 100) }, ctx()));
+    expect(s.history[0].closest).toEqual([]);
+  });
+
   it('plays to the end and ranks by points', () => {
     let s = L.init(['a', 'b'], { questions: 3, seconds: 30 }, ctx());
     while (s.phase !== 'done') {
@@ -155,6 +163,7 @@ describe('Guesstimate live engine', () => {
     }
     const o = L.outcome(s)!;
     expect(o.placements).toEqual([['a'], ['b']]);
+    expect(s.history.every((r) => r.closest.length === 1 && r.closest[0] === 'a')).toBe(true);
     expect(o.display.a).toBe('300 pts');
   });
 });

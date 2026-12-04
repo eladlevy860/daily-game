@@ -44,7 +44,8 @@ function closeRound(s: GuessLiveState, now: number) {
     s.totals[id] = (s.totals[id] ?? 0) + points;
     if (g) best = Math.min(best, logError(g.value, q.a));
   }
-  round.closest = Number.isFinite(best)
+  // crown the closest guess(es), but only when they actually scored
+  round.closest = best < 1
     ? Object.entries(round.guesses)
         .filter(([, g]) => g.value != null && Math.abs(logError(g.value, q.a) - best) < 1e-12)
         .map(([id]) => id)

@@ -1,13 +1,5 @@
 import { motion } from 'motion/react';
-import {
-  CLOSENESS_COLORS,
-  CLOSENESS_LABEL,
-  closeness,
-  formatNumber,
-  withUnit,
-  type GuessProgress,
-  type GuessSummary,
-} from '@shared/games/guess/logic';
+import { CLOSENESS_COLORS, CLOSENESS_LABEL, closeness, formatNumber, withUnit, type GuessProgress, type GuessSummary } from '@shared/games/guess/logic';
 import type { Profile } from '@shared/protocol';
 import { Avatar } from '@/components/Avatar';
 
@@ -16,7 +8,13 @@ export const GUESS_ACCENT = '#facc15';
 export function PointsChip({ points }: { points: number }) {
   const c = closeness(points);
   return (
-    <span className="rounded-md px-1.5 py-0.5 text-xs font-bold" style={{ background: `${CLOSENESS_COLORS[c]}26`, color: CLOSENESS_COLORS[c] }}>
+    <span
+      className="rounded-md px-1.5 py-0.5 text-xs font-bold"
+      style={{
+        background: `${CLOSENESS_COLORS[c]}26`,
+        color: CLOSENESS_COLORS[c],
+      }}
+    >
       {CLOSENESS_LABEL[c]} · +{points}
     </span>
   );
@@ -33,7 +31,12 @@ export function NumberLine({
 }: {
   answer: number;
   unit: string;
-  marks: { id: string; value: number | null; profile?: Pick<Profile, 'avatar' | 'color' | 'name'>; label?: string }[];
+  marks: {
+    id: string;
+    value: number | null;
+    profile?: Pick<Profile, 'avatar' | 'color' | 'name'>;
+    label?: string;
+  }[];
 }) {
   const pos = (v: number) => Math.min(1, Math.max(0, (Math.log10(v / answer) + 1) / 2));
   const shown = marks.filter((m) => m.value != null);
@@ -50,43 +53,58 @@ export function NumberLine({
     });
   const height = 28 + Math.max(1, rows.length) * 30;
   return (
-    <div className="relative w-full select-none" style={{ height: height + 28 }}>
-      {/* closeness bands */}
-      <div className="absolute inset-x-0 top-0 flex h-full justify-center" style={{ height }}>
-        {/* half-widths match the closeness thresholds: pos = (log10(guess/answer) + 1) / 2 */}
-        {[
-          [0.5, `${CLOSENESS_COLORS.cold}14`],
-          [0.184, `${CLOSENESS_COLORS.warm}1f`],
-          [0.067, `${CLOSENESS_COLORS.close}33`],
-          [0.008, `${CLOSENESS_COLORS.bullseye}aa`],
-        ].map(([w, bg]) => (
-          <div key={String(w)} className="absolute top-0 h-full rounded-md" style={{ left: `${50 - Number(w) * 100}%`, width: `${Number(w) * 200}%`, background: String(bg) }} />
+    <div className="px-4">
+      <div className="relative w-full select-none" style={{ height: height + 28 }}>
+        {/* closeness bands */}
+        <div className="absolute inset-x-0 top-0 flex h-full justify-center" style={{ height }}>
+          {/* half-widths match the closeness thresholds: pos = (log10(guess/answer) + 1) / 2 */}
+          {[
+            [0.5, `${CLOSENESS_COLORS.cold}14`],
+            [0.184, `${CLOSENESS_COLORS.warm}1f`],
+            [0.067, `${CLOSENESS_COLORS.close}33`],
+            [0.008, `${CLOSENESS_COLORS.bullseye}aa`],
+          ].map(([w, bg]) => (
+            <div
+              key={String(w)}
+              className="absolute top-0 h-full rounded-md"
+              style={{
+                left: `${50 - Number(w) * 100}%`,
+                width: `${Number(w) * 200}%`,
+                background: String(bg),
+              }}
+            />
+          ))}
+        </div>
+        <div className="absolute inset-x-0 h-0.5 bg-white/20" style={{ top: height - 2 }} />
+        {placed.map((m, i) => (
+          <motion.div
+            key={m.id}
+            initial={{ left: '50%', opacity: 0, y: -10 }}
+            animate={{ left: `${m.x * 100}%`, opacity: 1, y: 0 }}
+            transition={{
+              delay: 0.2 + i * 0.12,
+              type: 'spring',
+              stiffness: 120,
+              damping: 16,
+            }}
+            className="absolute -translate-x-1/2"
+            style={{ top: height - 30 - m.row * 30 }}
+            title={m.label}
+          >
+            {m.profile ? <Avatar profile={m.profile} size="xs" /> : <span className="block h-4 w-4 rounded-full bg-slate-200" />}
+          </motion.div>
         ))}
+        <div className="absolute -translate-x-1/2 text-center" style={{ left: '50%', top: height - 6 }}>
+          <div className="mx-auto h-3 w-0.5 bg-rose-400" />
+          <div className="whitespace-nowrap font-display text-sm text-rose-200">{withUnit(answer, unit)}</div>
+        </div>
+        <span className="absolute left-0 text-[10px] text-slate-500" style={{ top: height + 4 }}>
+          ÷10
+        </span>
+        <span className="absolute right-0 text-[10px] text-slate-500" style={{ top: height + 4 }}>
+          ×10
+        </span>
       </div>
-      <div className="absolute inset-x-0 h-0.5 bg-white/20" style={{ top: height - 2 }} />
-      {placed.map((m, i) => (
-        <motion.div
-          key={m.id}
-          initial={{ left: '50%', opacity: 0, y: -10 }}
-          animate={{ left: `${m.x * 100}%`, opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 + i * 0.12, type: 'spring', stiffness: 120, damping: 16 }}
-          className="absolute -translate-x-1/2"
-          style={{ top: height - 30 - m.row * 30 }}
-          title={m.label}
-        >
-          {m.profile ? <Avatar profile={m.profile} size="xs" /> : <span className="block h-4 w-4 rounded-full bg-slate-200" />}
-        </motion.div>
-      ))}
-      <div className="absolute -translate-x-1/2 text-center" style={{ left: '50%', top: height - 6 }}>
-        <div className="mx-auto h-3 w-0.5 bg-rose-400" />
-        <div className="whitespace-nowrap font-display text-sm text-rose-200">{withUnit(answer, unit)}</div>
-      </div>
-      <span className="absolute left-0 text-[10px] text-slate-500" style={{ top: height + 4 }}>
-        ÷10
-      </span>
-      <span className="absolute right-0 text-[10px] text-slate-500" style={{ top: height + 4 }}>
-        ×10
-      </span>
     </div>
   );
 }
@@ -121,7 +139,9 @@ export function GuessProgressView({ progress }: { progress: GuessProgress }) {
           <span
             key={i}
             className="h-3 w-3 rounded-sm"
-            style={{ background: i < progress.points.length ? CLOSENESS_COLORS[closeness(progress.points[i])] : 'rgba(255,255,255,0.1)' }}
+            style={{
+              background: i < progress.points.length ? CLOSENESS_COLORS[closeness(progress.points[i])] : 'rgba(255,255,255,0.1)',
+            }}
           />
         ))}
       </div>

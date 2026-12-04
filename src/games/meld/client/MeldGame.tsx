@@ -21,7 +21,6 @@ export default function MeldGame({ mode }: PlayProps) {
 
   const idx = view?.answers.length ?? 0;
   useEffect(() => {
-    setText('');
     inputRef.current?.focus();
   }, [idx]);
 
@@ -31,8 +30,12 @@ export default function MeldGame({ mode }: PlayProps) {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!text.trim() || busy) return;
-    const res = await send({ type: 'answer', text });
-    if (res && !res.error) {
+    // clear right away so fast typists can start the next answer; restore it if the move fails
+    const typed = text;
+    setText('');
+    const res = await send({ type: 'answer', text: typed });
+    if (!res || res.error) setText((t) => t || typed);
+    else {
       sfx.join();
       if (res.view.done) {
         sfx.win();
@@ -75,33 +78,40 @@ export default function MeldGame({ mode }: PlayProps) {
 
       {!view.done && prompt && (
         <section className="card p-5">
-          <AnimatePresence mode="wait">
-            <motion.div key={prompt.id} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-4">
-              <div className="text-center font-display text-3xl sm:text-4xl">
+          <div className="space-y-4">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={prompt.id}
+                initial={{ opacity: 0, x: 30 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -30 }}
+                transition={{ duration: 0.15 }}
+                className="text-center font-display text-3xl sm:text-4xl"
+              >
                 <span className="mr-2">{prompt.emoji}</span>
                 {prompt.text}
-              </div>
-              <form onSubmit={submit} className={`flex gap-2 ${shake ? 'animate-shake' : ''}`} key={shake}>
-                <input
-                  ref={inputRef}
-                  className="input"
-                  placeholder="What will your friends say?"
-                  value={text}
-                  maxLength={MELD_MAX_LEN}
-                  autoFocus
-                  autoComplete="off"
-                  autoCapitalize="off"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  onChange={(e) => setText(e.target.value)}
-                />
-                <button className="btn-primary bg-fuchsia-600 shadow-fuchsia-500/25 hover:bg-fuchsia-500" disabled={busy || !text.trim()}>
-                  <Send className="h-5 w-5" />
-                </button>
-              </form>
-              <p className="text-center text-xs text-slate-500">No timer. Think about what the group would say: 1 point per friend who says the same.</p>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            </AnimatePresence>
+            <form onSubmit={submit} className={`flex gap-2 ${shake ? 'animate-shake' : ''}`} key={shake}>
+              <input
+                ref={inputRef}
+                className="input"
+                placeholder="What will your friends say?"
+                value={text}
+                maxLength={MELD_MAX_LEN}
+                autoFocus
+                autoComplete="off"
+                autoCapitalize="off"
+                autoCorrect="off"
+                spellCheck={false}
+                onChange={(e) => setText(e.target.value)}
+              />
+              <button className="btn-primary bg-fuchsia-600 shadow-fuchsia-500/25 hover:bg-fuchsia-500" disabled={busy || !text.trim()}>
+                <Send className="h-5 w-5" />
+              </button>
+            </form>
+            <p className="text-center text-xs text-slate-500">No timer. Think about what the group would say: 1 point per friend who says the same.</p>
+          </div>
         </section>
       )}
 
