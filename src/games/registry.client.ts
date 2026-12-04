@@ -7,6 +7,7 @@ import { champClient } from './champ/client';
 import { meldClient } from './meld/client';
 import { guessClient } from './guess/client';
 import { oddClient } from './odd/client';
+import { dialClient } from './dial/client';
 
 export const clientGames: Record<string, ClientGame> = {
   [wordleClient.meta.id]: wordleClient,
@@ -16,4 +17,5 @@ export const clientGames: Record<string, ClientGame> = {
   [guessClient.meta.id]: guessClient,
   [pufferClient.meta.id]: pufferClient,
   [oddClient.meta.id]: oddClient,
+  [dialClient.meta.id]: dialClient,
 };

@@ -10,6 +10,7 @@ import { meldLive } from './meld/live';
 import { guessServer } from './guess/server';
 import { guessLive } from './guess/live';
 import { oddLive } from './odd/live';
+import { dialLive } from './dial/live';
 
 /** solo / daily games */
 export const puzzleGames: Record<string, PuzzleGame> = {
@@ -27,4 +28,5 @@ export const liveGames: Record<string, LiveGame> = {
   [meldLive.meta.id]: meldLive,
   [guessLive.meta.id]: guessLive,
   [oddLive.meta.id]: oddLive,
+  [dialLive.meta.id]: dialLive,
 };
